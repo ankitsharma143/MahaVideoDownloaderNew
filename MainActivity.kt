@@ -314,6 +314,36 @@ class MainActivity : AppCompatActivity() {
         }
 
         @JavascriptInterface
+        fun saveBase64File(dlId: String, fileName: String, mimeType: String, base64Data: String) {
+            Thread {
+                try {
+                    val bytes = android.util.Base64.decode(base64Data, android.util.Base64.DEFAULT)
+                    val treeUri = selectedTreeUri
+                    if (treeUri != null) {
+                        val docId = DocumentsContract.getTreeDocumentId(treeUri)
+                        val dirUri = DocumentsContract.buildDocumentUriUsingTree(treeUri, docId)
+                        val targetUri = DocumentsContract.createDocument(contentResolver, dirUri, mimeType, fileName)
+                            ?: throw IllegalStateException("Could not create file in selected folder")
+                        contentResolver.openOutputStream(targetUri)?.use { it.write(bytes) }
+                            ?: throw IllegalStateException("Cannot write to selected folder")
+                    } else {
+                        val outDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
+                        if (!outDir.exists()) outDir.mkdirs()
+                        val outFile = java.io.File(outDir, fileName)
+                        outFile.writeBytes(bytes)
+                    }
+                    val total = bytes.size.toLong()
+                    sendDownloadUpdate(dlId, "completed", 100, total, total)
+                    runOnUiThread {
+                        Toast.makeText(context, "Saved: $fileName", Toast.LENGTH_SHORT).show()
+                    }
+                } catch (e: Exception) {
+                    sendDownloadUpdate(dlId, "failed", 0, 0, 0, e.message ?: "Blob save failed")
+                }
+            }.start()
+        }
+
+        @JavascriptInterface
         fun startDownload(dlId: String, url: String, fileName: String, mimeType: String) {
             Thread {
                 try {

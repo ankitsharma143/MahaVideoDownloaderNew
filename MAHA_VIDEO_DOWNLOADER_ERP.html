@@ -2809,8 +2809,49 @@ webView.addJavascriptInterface(MahaBridge(this), "MahaAndroidBridge")
     let finalTitle = sanitizeFilename(customTitle || mediaItem.title);
     if (!finalTitle.toLowerCase().endsWith('.' + ext)) finalTitle += '.' + ext;
 
-    // Android Native DownloadManager handoff if inside WebView wrapper
-    if (window.MahaAndroidBridge && typeof window.MahaAndroidBridge.startDownload === 'function') {
+    // Handle blob: URLs inside APK by reading blob bytes in JS and saving via native bridge
+    if (targetUrl.startsWith('blob:') && window.MahaAndroidBridge && typeof window.MahaAndroidBridge.saveBase64File === 'function') {
+      const blobDl = {
+        id: uid('dl'),
+        title: finalTitle,
+        url: targetUrl,
+        format: ext.toUpperCase(),
+        quality: (qualityObj && qualityObj.label) || 'Original Quality',
+        status: 'active',
+        progress: 25,
+        totalBytes: (qualityObj && qualityObj.sizeBytes) || mediaItem.sizeBytes || 0,
+        receivedBytes: 0,
+        speedBps: 0,
+        etaSec: null,
+        date: Date.now(),
+        location: state.dirName || 'Android Downloads',
+        mime: mediaItem.mime || 'video/webm',
+        thumb: mediaItem.thumb || '',
+        error: ''
+      };
+      state.downloads.unshift(blobDl);
+      persistState();
+      updateAllBadges();
+      if (state.view === 'downloads') renderDownloads();
+      fetch(targetUrl).then(r => r.blob()).then(blob => {
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          const res = String(reader.result || '');
+          const b64 = res.includes(',') ? res.split(',')[1] : res;
+          window.MahaAndroidBridge.saveBase64File(blobDl.id, finalTitle, blob.type || mediaItem.mime || 'video/webm', b64);
+        };
+        reader.readAsDataURL(blob);
+      }).catch(err => {
+        blobDl.status = 'failed';
+        blobDl.error = err.message || 'Blob read failed';
+        persistState();
+        renderDownloadsIfVisible();
+      });
+      return;
+    }
+
+    // Android Native DownloadManager handoff if inside WebView wrapper (http/https only)
+    if (!targetUrl.startsWith('blob:') && window.MahaAndroidBridge && typeof window.MahaAndroidBridge.startDownload === 'function') {
       const nativeDl = {
         id: uid('dl'),
         title: finalTitle,
