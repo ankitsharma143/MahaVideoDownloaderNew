@@ -1,0 +1,4162 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+<meta name="theme-color" content="#070d1f">
+<title>MAHA VIDEO DOWNLOADER ERP — Universal Smart Video Browser</title>
+<style>
+:root {
+  --bg-main: #060b19;
+  --bg-secondary: #0b132b;
+  --bg-card: rgba(15, 25, 54, 0.72);
+  --bg-card-solid: #101b3b;
+  --bg-elevated: rgba(24, 38, 78, 0.85);
+  --bg-input: rgba(8, 15, 34, 0.85);
+  --border: rgba(99, 130, 215, 0.18);
+  --border-strong: rgba(34, 211, 238, 0.35);
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --navy: #0f172a;
+  --purple: #7c3aed;
+  --indigo: #4f46e5;
+  --cyan: #06b6d4;
+  --cyan-bright: #22d3ee;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --grad-primary: linear-gradient(135deg, #4f46e5 0%, #7c3aed 55%, #06b6d4 100%);
+  --grad-purple: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  --grad-cyan: linear-gradient(135deg, #0891b2 0%, #22d3ee 100%);
+  --shadow-lg: 0 18px 40px -12px rgba(2, 6, 23, 0.75);
+  --shadow-glow: 0 0 24px rgba(124, 58, 237, 0.32);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --sidebar-w: 248px;
+  --header-h: 56px;
+  --bottom-nav-h: 64px;
+}
+
+[data-theme="light"] {
+  --bg-main: #f1f5f9;
+  --bg-secondary: #ffffff;
+  --bg-card: rgba(255, 255, 255, 0.88);
+  --bg-card-solid: #ffffff;
+  --bg-elevated: #f8fafc;
+  --bg-input: #f1f5f9;
+  --border: rgba(15, 23, 42, 0.12);
+  --border-strong: rgba(79, 70, 229, 0.35);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --shadow-lg: 0 12px 28px -10px rgba(15, 23, 42, 0.14);
+  --shadow-glow: 0 4px 18px rgba(79, 70, 229, 0.2);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  height: 100%;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg-main);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(124, 58, 237, 0.16), transparent 36%),
+    radial-gradient(circle at 88% 18%, rgba(6, 182, 212, 0.14), transparent 34%),
+    radial-gradient(circle at 50% 95%, rgba(79, 70, 229, 0.12), transparent 42%);
+  background-attachment: fixed;
+}
+
+[data-theme="light"] body {
+  background-image:
+    radial-gradient(circle at 10% 10%, rgba(124, 58, 237, 0.08), transparent 35%),
+    radial-gradient(circle at 90% 15%, rgba(6, 182, 212, 0.08), transparent 35%);
+}
+
+button, input, select, textarea { font-family: inherit; color: inherit; }
+button { cursor: pointer; border: none; background: transparent; transition: all 0.18s ease; }
+a { color: var(--cyan-bright); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.28); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(34, 211, 238, 0.5); }
+
+/* App Shell */
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Sidebar */
+.sidebar {
+  width: var(--sidebar-w);
+  background: var(--bg-secondary);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 40;
+  transition: transform 0.25s ease;
+}
+
+.brand-box {
+  height: var(--header-h);
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--grad-primary);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-glow);
+}
+
+.brand-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  line-height: 1.15;
+}
+.brand-sub {
+  font-size: 10px;
+  color: var(--cyan-bright);
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.sidebar-nav {
+  flex: 1;
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-y: auto;
+}
+
+.nav-section-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+  color: var(--text-muted);
+  padding: 10px 10px 4px;
+}
+
+.nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-align: left;
+  position: relative;
+}
+
+.nav-btn:hover {
+  background: rgba(99, 102, 241, 0.12);
+  color: var(--text-primary);
+}
+
+.nav-btn.active {
+  background: var(--grad-primary);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(79, 70, 229, 0.35);
+}
+
+.nav-badge {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 99px;
+  background: rgba(34, 211, 238, 0.18);
+  color: var(--cyan-bright);
+}
+.nav-btn.active .nav-badge {
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
+
+.sidebar-footer {
+  padding: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 11.5px;
+}
+
+.storage-mini {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px;
+}
+.storage-mini-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+.progress-track {
+  width: 100%;
+  height: 6px;
+  background: rgba(148, 163, 184, 0.18);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--grad-cyan);
+  border-radius: 99px;
+  transition: width 0.25s ease;
+}
+
+/* Main Content Area */
+.main-area {
+  flex: 1;
+  margin-left: var(--sidebar-w);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 100vh;
+}
+
+/* Compact Header */
+.top-header {
+  height: var(--header-h);
+  background: var(--bg-card);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.header-title {
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.env-pill {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: rgba(6, 182, 212, 0.15);
+  color: var(--cyan-bright);
+  border: 1px solid rgba(34, 211, 238, 0.28);
+  white-space: nowrap;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  position: relative;
+}
+.icon-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--cyan-bright);
+}
+.icon-btn.active {
+  background: var(--grad-purple);
+  color: #fff;
+  border-color: transparent;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.btn-primary {
+  background: var(--grad-primary);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35);
+}
+.btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.btn-secondary {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+}
+.btn-secondary:hover { border-color: var(--border-strong); }
+.btn-cyan {
+  background: var(--grad-cyan);
+  color: #04131c;
+  font-weight: 700;
+}
+.btn-danger {
+  background: rgba(239, 68, 68, 0.16);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.32);
+}
+.btn-danger:hover { background: rgba(239, 68, 68, 0.28); }
+.btn-sm { padding: 6px 10px; font-size: 12px; }
+
+/* Views */
+.view-container {
+  flex: 1;
+  padding: 18px;
+  max-width: 1520px;
+  width: 100%;
+  margin: 0 auto;
+}
+.view-panel { display: none; animation: fadeIn 0.2s ease; }
+.view-panel.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Glass Cards */
+.card {
+  background: var(--bg-card);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  box-shadow: var(--shadow-lg);
+}
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.card-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Grids */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.kpi-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 15px;
+  position: relative;
+  overflow: hidden;
+}
+.kpi-card::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--grad-primary);
+}
+.kpi-card.cyan::after { background: var(--grad-cyan); }
+.kpi-card.green::after { background: linear-gradient(90deg, #059669, #34d399); }
+.kpi-card.amber::after { background: linear-gradient(90deg, #d97706, #fbbf24); }
+.kpi-card.red::after { background: linear-gradient(90deg, #dc2626, #f87171); }
+
+.kpi-label { font-size: 12px; color: var(--text-secondary); font-weight: 500; }
+.kpi-value { font-size: 24px; font-weight: 800; margin-top: 6px; letter-spacing: -0.4px; }
+.kpi-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 4px; }
+
+.dash-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 16px;
+}
+.dash-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+
+/* Browser UI */
+.browser-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.tabs-strip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+.browser-tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 11px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 12.5px;
+  max-width: 210px;
+  min-width: 115px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.browser-tab.active {
+  background: var(--bg-elevated);
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.25);
+}
+.browser-tab.private {
+  border-color: #a855f7;
+  background: rgba(124, 58, 237, 0.18);
+}
+.tab-title {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 500;
+}
+.tab-close {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.tab-close:hover { background: rgba(239, 68, 68, 0.25); color: #f87171; }
+
+.browser-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 8px 10px;
+  flex-wrap: wrap;
+}
+.nav-controls { display: flex; align-items: center; gap: 4px; }
+
+.address-wrap {
+  flex: 1;
+  min-width: 210px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0 10px;
+  height: 38px;
+  gap: 8px;
+}
+.address-wrap:focus-within {
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 2px rgba(6, 182, 212, 0.2);
+}
+.address-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 13px;
+  min-width: 0;
+}
+.engine-select {
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--cyan-bright);
+  cursor: pointer;
+}
+.engine-select option { background: var(--bg-card-solid); color: var(--text-primary); }
+
+.suggestions-box {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  box-shadow: var(--shadow-lg);
+  z-index: 60;
+  display: none;
+  max-height: 260px;
+  overflow-y: auto;
+}
+.suggestions-box.open { display: block; }
+.suggestion-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  font-size: 12.5px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--border);
+}
+.suggestion-item:last-child { border-bottom: none; }
+.suggestion-item:hover { background: rgba(99, 102, 241, 0.16); }
+
+.browser-viewport-wrap {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  position: relative;
+  min-height: 520px;
+  display: flex;
+  flex-direction: column;
+}
+.browser-viewport-wrap.mobile-mode .browser-stage {
+  max-width: 412px;
+  margin: 12px auto;
+  border: 2px solid var(--border-strong);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.assist-banner {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 9px 14px;
+  background: rgba(79, 70, 229, 0.16);
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+}
+.assist-banner.visible { display: flex; }
+
+.browser-stage {
+  flex: 1;
+  width: 100%;
+  min-height: 490px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background: var(--bg-secondary);
+}
+.browser-iframe {
+  width: 100%;
+  flex: 1;
+  min-height: 490px;
+  border: none;
+  background: #ffffff;
+  display: none;
+}
+
+/* Browser Home Page */
+.home-page {
+  padding: 24px 20px 80px;
+  max-width: 960px;
+  width: 100%;
+  margin: 0 auto;
+}
+.home-hero {
+  text-align: center;
+  margin-bottom: 22px;
+}
+.home-hero h2 {
+  font-size: 22px;
+  font-weight: 800;
+  background: var(--grad-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 6px;
+}
+.home-hero p { font-size: 13px; color: var(--text-secondary); }
+
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 10px;
+  margin-bottom: 22px;
+}
+.quick-tile {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+.quick-tile:hover {
+  border-color: var(--cyan);
+  transform: translateY(-2px);
+}
+.quick-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 15px;
+  color: #fff;
+}
+
+.media-lab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.sample-video-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.sample-video-card video {
+  width: 100%;
+  height: 155px;
+  object-fit: cover;
+  background: #020617;
+}
+.sample-video-meta {
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Floating Smart Download Button */
+.fab-download {
+  position: fixed;
+  right: 22px;
+  bottom: 24px;
+  z-index: 55;
+  display: none;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border-radius: 99px;
+  background: var(--grad-primary);
+  color: #fff;
+  font-weight: 700;
+  font-size: 13.5px;
+  box-shadow: 0 10px 30px rgba(124, 58, 237, 0.55), 0 0 0 3px rgba(34, 211, 238, 0.35);
+  animation: pulseGlow 2s infinite;
+}
+.fab-download.visible { display: inline-flex; }
+.fab-count {
+  background: #22d3ee;
+  color: #061320;
+  font-weight: 800;
+  font-size: 12px;
+  min-width: 22px;
+  height: 22px;
+  border-radius: 99px;
+  display: grid;
+  place-items: center;
+  padding: 0 6px;
+}
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 10px 28px rgba(124, 58, 237, 0.5), 0 0 0 0 rgba(34, 211, 238, 0.45); }
+  50% { box-shadow: 0 12px 34px rgba(6, 182, 212, 0.65), 0 0 0 8px rgba(34, 211, 238, 0); }
+}
+
+/* Filter Pills & Lists */
+.pill-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.pill-tab {
+  padding: 6px 12px;
+  border-radius: 99px;
+  font-size: 12.5px;
+  font-weight: 600;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+.pill-tab.active {
+  background: var(--grad-primary);
+  color: #fff;
+  border-color: transparent;
+}
+
+.dl-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.dl-item {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.dl-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.dl-title { font-size: 13.5px; font-weight: 700; word-break: break-word; }
+.dl-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+.status-chip {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 99px;
+  text-transform: uppercase;
+}
+.status-active { background: rgba(6, 182, 212, 0.2); color: var(--cyan-bright); }
+.status-completed { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+.status-paused { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+.status-failed { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+.status-queued { background: rgba(139, 92, 246, 0.2); color: #c4b5fd; }
+
+/* Video Player */
+.player-stage {
+  background: #020617;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  position: relative;
+}
+.player-video-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 62vh;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.player-video-wrap video {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.25s ease;
+}
+.player-controls {
+  padding: 12px 14px;
+  background: rgba(6, 11, 25, 0.94);
+  color: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.seek-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.range-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  height: 6px;
+  border-radius: 99px;
+  background: rgba(148, 163, 184, 0.28);
+  outline: none;
+}
+.range-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--cyan-bright);
+  cursor: pointer;
+}
+.controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.controls-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.player-select {
+  background: rgba(30, 41, 59, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  color: #f8fafc;
+  border-radius: 7px;
+  padding: 5px 8px;
+  font-size: 12px;
+}
+
+/* Media Library Grid */
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+  gap: 14px;
+}
+.media-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.media-thumb {
+  height: 132px;
+  background: linear-gradient(135deg, #0f172a, #1e1b4b);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.media-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.media-type-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(6, 11, 25, 0.8);
+  color: var(--cyan-bright);
+  text-transform: uppercase;
+}
+.media-body {
+  padding: 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+.media-name {
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.media-actions {
+  display: flex;
+  gap: 5px;
+  margin-top: auto;
+  flex-wrap: wrap;
+}
+
+/* Settings */
+.settings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 16px;
+}
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border);
+}
+.setting-row:last-child { border-bottom: none; }
+.setting-label { font-size: 13px; font-weight: 600; }
+.setting-desc { font-size: 11.5px; color: var(--text-secondary); margin-top: 2px; }
+
+.input-control, .select-control {
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 13px;
+  outline: none;
+}
+.input-control:focus, .select-control:focus { border-color: var(--cyan); }
+.select-control option { background: var(--bg-card-solid); color: var(--text-primary); }
+
+/* Toggle Switch */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 24px;
+  flex-shrink: 0;
+}
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider {
+  position: absolute;
+  inset: 0;
+  background: rgba(148, 163, 184, 0.3);
+  border-radius: 99px;
+  transition: 0.2s;
+  cursor: pointer;
+}
+.slider::before {
+  content: '';
+  position: absolute;
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background: #fff;
+  border-radius: 50%;
+  transition: 0.2s;
+}
+.switch input:checked + .slider { background: var(--grad-primary); }
+.switch input:checked + .slider::before { transform: translateX(20px); }
+
+/* Modals */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.72);
+  backdrop-filter: blur(6px);
+  z-index: 80;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.modal-backdrop.open { display: flex; }
+.modal-box {
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 540px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+  padding: 18px;
+  animation: fadeIn 0.18s ease;
+}
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.modal-title { font-size: 16px; font-weight: 800; }
+
+.quality-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 8px;
+  margin-top: 6px;
+}
+.quality-opt {
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+.quality-opt.selected {
+  border-color: var(--cyan-bright);
+  background: rgba(6, 182, 212, 0.18);
+  color: var(--cyan-bright);
+}
+
+/* Toast Notifications */
+.toast-stack {
+  position: fixed;
+  top: 68px;
+  right: 16px;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 340px;
+  pointer-events: none;
+}
+.toast {
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border-strong);
+  border-left: 4px solid var(--cyan);
+  border-radius: 10px;
+  padding: 10px 13px;
+  font-size: 12.5px;
+  box-shadow: var(--shadow-lg);
+  pointer-events: auto;
+  animation: fadeIn 0.2s ease;
+}
+.toast.success { border-left-color: var(--success); }
+.toast.warning { border-left-color: var(--warning); }
+.toast.error { border-left-color: var(--danger); }
+
+/* Mobile Bottom Nav */
+.mobile-nav {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--bottom-nav-h);
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border);
+  z-index: 50;
+  padding: 4px 6px env(safe-area-inset-bottom);
+  justify-content: space-around;
+  align-items: center;
+}
+.mobile-nav-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  padding: 6px 8px;
+  border-radius: 10px;
+  min-width: 54px;
+}
+.mobile-nav-btn.active {
+  color: var(--cyan-bright);
+  background: rgba(6, 182, 212, 0.12);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 32px 16px;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.notice-box {
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 12px;
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+.info-box {
+  background: rgba(6, 182, 212, 0.1);
+  border: 1px solid rgba(6, 182, 212, 0.3);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.code-block {
+  background: #020617;
+  color: #e2e8f0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  overflow-x: auto;
+  white-space: pre;
+  line-height: 1.45;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 960px) {
+  .dash-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 820px) {
+  .sidebar { display: none; }
+  .main-area { margin-left: 0; padding-bottom: calc(var(--bottom-nav-h) + 12px); }
+  .mobile-nav { display: flex; }
+  .fab-download { bottom: calc(var(--bottom-nav-h) + 14px); right: 14px; padding: 10px 15px; font-size: 13px; }
+  .view-container { padding: 12px; }
+  .top-header { padding: 0 12px; }
+  .env-pill { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <!-- Desktop Sidebar -->
+  <aside class="sidebar" aria-label="Primary Navigation">
+    <div class="brand-box">
+      <div class="brand-logo" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg>
+      </div>
+      <div>
+        <div class="brand-title">MAHA DOWNLOADER</div>
+        <div class="brand-sub">Universal Video ERP</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Workspace</div>
+      <button type="button" class="nav-btn active" data-view="dashboard">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+        ERP Dashboard
+      </button>
+      <button type="button" class="nav-btn" data-view="browser">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        Smart Browser
+        <span class="nav-badge" id="badgeDetected">0</span>
+      </button>
+      <button type="button" class="nav-btn" data-view="downloads">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download Manager
+        <span class="nav-badge" id="badgeActiveDl">0</span>
+      </button>
+      <button type="button" class="nav-btn" data-view="player">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        Pro Video Player
+      </button>
+      <button type="button" class="nav-btn" data-view="library">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m10 9 5 3-5 3V9z"/></svg>
+        Media Library
+        <span class="nav-badge" id="badgeLibrary">0</span>
+      </button>
+
+      <div class="nav-section-label">System</div>
+      <button type="button" class="nav-btn" data-view="settings">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Settings &amp; Android Bridge
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="storage-mini">
+        <div class="storage-mini-top">
+          <span>Storage Status</span>
+          <span id="sidebarStoragePct" style="color:var(--cyan-bright)">--</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="sidebarStorageBar" style="width:0%"></div></div>
+        <div style="margin-top:6px;color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="sidebarFolderLabel">Browser Default Downloads</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Column -->
+  <div class="main-area">
+    <header class="top-header">
+      <div class="header-left">
+        <h1 class="header-title" id="headerViewTitle">ERP Dashboard</h1>
+        <span class="env-pill" id="envBadge">Detecting Runtime...</span>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-secondary btn-sm" id="btnHeaderFolder" title="Select Download Folder">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          <span id="headerFolderBtnText">Folder</span>
+        </button>
+        <button type="button" class="icon-btn" id="btnThemeToggle" title="Toggle Dark/Light Theme" aria-label="Toggle Theme">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="view-container">
+      <!-- 1. ERP DASHBOARD -->
+      <section id="view-dashboard" class="view-panel active">
+        <div class="info-box" id="firstRunStorageBanner" style="display:none;margin-bottom:14px;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+          <div>
+            <strong>First-Time Storage Setup:</strong> Choose a download folder (File System Access API on supported browsers) or continue with standard Browser Downloads.
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" id="btnBannerPickFolder">Select Download Folder</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btnBannerDefaultFolder">Use Browser Downloads</button>
+          </div>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Total Downloads</div>
+            <div class="kpi-value" id="kpiTotal">0</div>
+            <div class="kpi-sub">All recorded transfers</div>
+          </div>
+          <div class="kpi-card green">
+            <div class="kpi-label">Completed Downloads</div>
+            <div class="kpi-value" id="kpiCompleted">0</div>
+            <div class="kpi-sub">Saved &amp; verified</div>
+          </div>
+          <div class="kpi-card cyan">
+            <div class="kpi-label">Active Downloads</div>
+            <div class="kpi-value" id="kpiActive">0</div>
+            <div class="kpi-sub" id="kpiActiveSub">0 paused / queued</div>
+          </div>
+          <div class="kpi-card red">
+            <div class="kpi-label">Failed Downloads</div>
+            <div class="kpi-value" id="kpiFailed">0</div>
+            <div class="kpi-sub">Retryable anytime</div>
+          </div>
+          <div class="kpi-card amber">
+            <div class="kpi-label">Total Downloaded Size</div>
+            <div class="kpi-value" id="kpiSize">0 B</div>
+            <div class="kpi-sub">Actual transferred volume</div>
+          </div>
+        </div>
+
+        <div class="dash-grid">
+          <div class="dash-col">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Download Analytics (Real App Data)</div>
+                <button type="button" class="btn btn-primary btn-sm" id="btnDashOpenBrowser">Open Smart Browser</button>
+              </div>
+              <div style="position:relative;height:210px;width:100%;">
+                <canvas id="dashChart" style="width:100%;height:100%;"></canvas>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Recent Downloads</div>
+                <button type="button" class="btn btn-secondary btn-sm" id="btnDashViewAllDl">View All</button>
+              </div>
+              <div id="dashRecentDownloads" class="dl-list"></div>
+            </div>
+          </div>
+
+          <div class="dash-col">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Favorite Websites</div>
+                <button type="button" class="btn btn-secondary btn-sm" id="btnDashManageBookmarks">Bookmarks</button>
+              </div>
+              <div id="dashFavorites" class="quick-grid" style="margin-bottom:0;"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Recent Browser Activity</div>
+                <button type="button" class="btn btn-secondary btn-sm" id="btnDashClearHistory">Clear</button>
+              </div>
+              <div id="dashRecentHistory" class="dl-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. UNIVERSAL SMART BROWSER -->
+      <section id="view-browser" class="view-panel">
+        <div class="browser-shell">
+          <!-- Tab Strip -->
+          <div class="tabs-strip" id="browserTabsStrip"></div>
+
+          <!-- Toolbar -->
+          <div class="browser-toolbar">
+            <div class="nav-controls">
+              <button type="button" class="icon-btn" id="btnNavBack" title="Back" aria-label="Back">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
+              <button type="button" class="icon-btn" id="btnNavForward" title="Forward" aria-label="Forward">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+              <button type="button" class="icon-btn" id="btnNavRefresh" title="Refresh" aria-label="Refresh">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              </button>
+              <button type="button" class="icon-btn" id="btnNavHome" title="Home" aria-label="Home">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              </button>
+            </div>
+
+            <form class="address-wrap" id="addressForm" autocomplete="off">
+              <select class="engine-select" id="searchEngineSelect" title="Search Engine" aria-label="Search Engine">
+                <option value="google">Google</option>
+                <option value="bing">Bing</option>
+              </select>
+              <input type="text" class="address-input" id="addressInput" placeholder="Search Google/Bing or enter website / direct media URL (MP4, WebM, M3U8, MPD)...">
+              <button type="submit" class="btn btn-primary btn-sm" style="height:28px;padding:0 11px;">Go</button>
+              <div class="suggestions-box" id="suggestionsBox"></div>
+            </form>
+
+            <div class="nav-controls">
+              <button type="button" class="icon-btn" id="btnToggleBookmark" title="Bookmark Current Page" aria-label="Bookmark">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </button>
+              <button type="button" class="icon-btn" id="btnTogglePrivate" title="New Private Tab" aria-label="Private Browsing">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </button>
+              <button type="button" class="icon-btn" id="btnToggleViewport" title="Toggle Desktop / Mobile View" aria-label="Desktop/Mobile View">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+              </button>
+              <button type="button" class="icon-btn" id="btnBrowserFullscreen" title="Full Screen Browser" aria-label="Full Screen">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+              </button>
+              <button type="button" class="icon-btn" id="btnOpenHistoryModal" title="Browser History" aria-label="History">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </button>
+              <button type="button" class="icon-btn" id="btnOpenBookmarksModal" title="Bookmarks" aria-label="Bookmarks">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Browser Viewport -->
+          <div class="browser-viewport-wrap" id="browserViewportWrap">
+            <div class="assist-banner" id="assistBanner">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="status-chip status-active" id="assistModeChip">Web View</span>
+                <span id="assistBannerText">Many major sites block iframe embedding via X-Frame-Options. Use External Browser or Android WebView navigation if the frame stays blank.</span>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-cyan btn-sm" id="btnOpenExternal">Open External Browser</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btnWebViewNavigate">Android WebView Bridge</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btnScanCurrentUrl">Inspect Media URL</button>
+              </div>
+            </div>
+
+            <div class="browser-stage" id="browserStage">
+              <!-- Start / Home Page -->
+              <div class="home-page" id="browserHomePage">
+                <div class="home-hero">
+                  <h2>MAHA Universal Smart Video Browser</h2>
+                  <p>Browse websites, inspect authorized media streams (MP4, WebM, MOV, M4V, OGG, MP3, M4A, HLS, DASH), and download safely.</p>
+                </div>
+
+                <!-- Direct Authorized Media Inspector Bar -->
+                <div class="card" style="margin-bottom:18px;">
+                  <div class="card-header" style="margin-bottom:8px;">
+                    <div class="card-title">Smart Direct Media &amp; Stream Analyzer</div>
+                    <span class="status-chip status-completed">DRM-Compliant</span>
+                  </div>
+                  <form id="directMediaForm" style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <input type="url" class="input-control" id="directMediaInput" style="flex:1;min-width:220px;" placeholder="Paste authorized HTTPS video/audio/HLS (.m3u8)/DASH (.mpd) URL..." required>
+                    <button type="submit" class="btn btn-primary">Detect &amp; Preview</button>
+                    <button type="button" class="btn btn-secondary" id="btnGenerateLocalSample">Generate Offline Test Video</button>
+                  </form>
+                  <div style="font-size:11.5px;color:var(--text-secondary);margin-top:8px;">
+                    Respects copyright, DRM, login walls, and site security. Only authorized, unencrypted, and accessible media streams are offered for download.
+                  </div>
+                </div>
+
+                <!-- Quick Access Bookmarks -->
+                <div style="font-size:12.5px;font-weight:700;margin-bottom:8px;color:var(--text-secondary);">QUICK ACCESS WEBSITES</div>
+                <div class="quick-grid" id="browserQuickGrid"></div>
+
+                <!-- Authorized Public-Domain / Open-License Video Detection Lab -->
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-top:16px;margin-bottom:6px;flex-wrap:wrap;gap:8px;">
+                  <div style="font-size:12.5px;font-weight:700;color:var(--text-secondary);">LIVE HTML5 VIDEO DETECTION SANDBOX (PLAY TO TRIGGER FLOATING DOWNLOAD BUTTON)</div>
+                  <button type="button" class="btn btn-secondary btn-sm" id="btnScanDomVideos">Scan Page Media</button>
+                </div>
+                <div class="media-lab-grid" id="mediaLabGrid">
+                  <div class="sample-video-card">
+                    <video controls preload="metadata" crossorigin="anonymous" data-title="Big Buck Bunny (Open Movie MP4)" src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"></video>
+                    <div class="sample-video-meta">
+                      <div>
+                        <div style="font-size:12.5px;font-weight:700;">Big Buck Bunny (MP4)</div>
+                        <div style="font-size:11px;color:var(--text-secondary);">Open-License Public Sample</div>
+                      </div>
+                      <button type="button" class="btn btn-cyan btn-sm btn-detect-card" data-idx="0">Detect</button>
+                    </div>
+                  </div>
+                  <div class="sample-video-card">
+                    <video controls preload="metadata" crossorigin="anonymous" data-title="For Bigger Blazes (HD MP4 Sample)" src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"></video>
+                    <div class="sample-video-meta">
+                      <div>
+                        <div style="font-size:12.5px;font-weight:700;">For Bigger Blazes (MP4)</div>
+                        <div style="font-size:11px;color:var(--text-secondary);">Public HTTPS Test Clip</div>
+                      </div>
+                      <button type="button" class="btn btn-cyan btn-sm btn-detect-card" data-idx="1">Detect</button>
+                    </div>
+                  </div>
+                  <div class="sample-video-card">
+                    <video controls preload="metadata" crossorigin="anonymous" data-title="Elephants Dream (Open Movie MP4)" src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4"></video>
+                    <div class="sample-video-meta">
+                      <div>
+                        <div style="font-size:12.5px;font-weight:700;">Elephants Dream (MP4)</div>
+                        <div style="font-size:11px;color:var(--text-secondary);">Blender Open Movie</div>
+                      </div>
+                      <button type="button" class="btn btn-cyan btn-sm btn-detect-card" data-idx="2">Detect</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Embedded Iframe for Websites -->
+              <iframe id="browserIframe" class="browser-iframe" sandbox="allow-scripts allow-forms allow-popups allow-presentation" referrerpolicy="no-referrer" title="Smart Browser Viewport"></iframe>
+              <div id="iframeBlockedOverlay" style="display:none;padding:28px 20px;text-align:center;max-width:560px;margin:auto;">
+                <div style="width:52px;height:52px;border-radius:14px;background:rgba(245,158,11,0.16);color:#fbbf24;display:grid;place-items:center;margin:0 auto 12px;font-size:24px;font-weight:800;">!</div>
+                <h3 style="font-size:16px;font-weight:800;margin-bottom:8px;" id="blockedSiteTitle">Website Blocks In-App HTML Iframe</h3>
+                <p style="font-size:13px;color:var(--text-secondary);line-height:1.55;margin-bottom:16px;" id="blockedSiteDesc">
+                  Sites like Google, Bing, YouTube, Instagram, and Pexels send <code>X-Frame-Options</code> / <code>CSP</code> security headers that prevent any HTML page from loading them inside an iframe. Full in-app browsing of any website requires a native Android <strong>WebView APK</strong>.
+                </p>
+                <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-primary" id="btnOverlayOpenExt">Open in External Browser</button>
+                  <button type="button" class="btn btn-secondary" id="btnOverlayTryIframe">Try Iframe Anyway</button>
+                  <button type="button" class="btn btn-cyan" id="btnOverlayGoHome">Back to Media Lab</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. ADVANCED DOWNLOAD MANAGER -->
+      <section id="view-downloads" class="view-panel">
+        <div class="card" style="margin-bottom:14px;">
+          <div class="card-header" style="margin-bottom:10px;">
+            <div class="card-title">Add Direct Media Download</div>
+            <span style="font-size:12px;color:var(--text-secondary);" id="dlQueueInfo">Limit: 3 simultaneous</span>
+          </div>
+          <form id="dlManagerAddForm" style="display:flex;gap:8px;flex-wrap:wrap;">
+            <input type="url" class="input-control" id="dlManagerUrlInput" style="flex:1;min-width:220px;" placeholder="Enter authorized HTTPS direct media URL (.mp4, .webm, .mp3, .m4a, .mov, .ogg)..." required>
+            <input type="text" class="input-control" id="dlManagerTitleInput" style="width:200px;" placeholder="Custom filename (optional)">
+            <button type="submit" class="btn btn-primary">Inspect &amp; Download</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="pill-tabs" id="dlFilterTabs">
+              <button type="button" class="pill-tab active" data-dl-filter="all">All (<span id="cntDlAll">0</span>)</button>
+              <button type="button" class="pill-tab" data-dl-filter="active">Active (<span id="cntDlActive">0</span>)</button>
+              <button type="button" class="pill-tab" data-dl-filter="completed">Completed (<span id="cntDlCompleted">0</span>)</button>
+              <button type="button" class="pill-tab" data-dl-filter="paused">Paused (<span id="cntDlPaused">0</span>)</button>
+              <button type="button" class="pill-tab" data-dl-filter="failed">Failed (<span id="cntDlFailed">0</span>)</button>
+            </div>
+            <button type="button" class="btn btn-danger btn-sm" id="btnClearDlHistory">Delete History</button>
+          </div>
+          <div id="downloadListContainer" class="dl-list"></div>
+        </div>
+      </section>
+
+      <!-- 4. PRO VIDEO PLAYER -->
+      <section id="view-player" class="view-panel">
+        <div class="card" style="margin-bottom:14px;">
+          <div class="card-header" style="margin-bottom:8px;">
+            <div class="card-title" id="playerNowPlaying">No media loaded — open a local file, URL, or library item</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+                Open Local Video/Audio
+                <input type="file" id="playerLocalFileInput" accept="video/*,audio/*" style="display:none;">
+              </label>
+              <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+                Load Subtitles (.vtt/.srt)
+                <input type="file" id="playerSubtitleInput" accept=".vtt,.srt,text/vtt" style="display:none;">
+              </label>
+            </div>
+          </div>
+
+          <div class="player-stage" id="playerStage">
+            <div class="player-video-wrap">
+              <video id="proVideo" playsinline crossorigin="anonymous"></video>
+            </div>
+            <div class="player-controls">
+              <div class="seek-row">
+                <span id="playerCurrentTime">00:00</span>
+                <input type="range" class="range-slider" id="playerSeek" min="0" max="100" value="0" step="0.1" aria-label="Seek timeline">
+                <span id="playerDuration">00:00</span>
+              </div>
+              <div class="controls-row">
+                <div class="controls-group">
+                  <button type="button" class="btn btn-primary btn-sm" id="btnPlayerPlay">Play</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="btnPlayerBack10">-10s</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="btnPlayerFwd10">+10s</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="btnPlayerMute">Mute</button>
+                  <input type="range" class="range-slider" id="playerVolume" min="0" max="1" step="0.05" value="1" style="width:78px;" aria-label="Volume">
+                </div>
+                <div class="controls-group">
+                  <select class="player-select" id="playerSpeedSelect" title="Playback Speed" aria-label="Playback Speed">
+                    <option value="0.5">0.5x</option>
+                    <option value="0.75">0.75x</option>
+                    <option value="1" selected>1.0x</option>
+                    <option value="1.25">1.25x</option>
+                    <option value="1.5">1.5x</option>
+                    <option value="2">2.0x</option>
+                  </select>
+                  <select class="player-select" id="playerQualitySelect" title="Video Quality" aria-label="Video Quality">
+                    <option value="auto">Original</option>
+                  </select>
+                  <button type="button" class="btn btn-secondary btn-sm" id="btnPlayerRotate" title="Rotate Video / Screen">Rotate</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="btnPlayerPip" title="Picture in Picture">PiP</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="btnPlayerFull" title="Full Screen">Full</button>
+                </div>
+              </div>
+              <div style="font-size:11px;color:#94a3b8;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+                <span>Keyboard: Space (Play/Pause) • ←/→ (-5s/+5s) • ↑/↓ (Volume) • M (Mute) • F (Fullscreen) • P (PiP)</span>
+                <span id="playerResumeStatus">Resume Playback: Auto-saved</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. MEDIA LIBRARY -->
+      <section id="view-library" class="view-panel">
+        <div class="card">
+          <div class="card-header">
+            <div class="pill-tabs" id="libCategoryTabs">
+              <button type="button" class="pill-tab active" data-lib-cat="all">All Media</button>
+              <button type="button" class="pill-tab" data-lib-cat="dl-video">Downloaded Videos</button>
+              <button type="button" class="pill-tab" data-lib-cat="dl-audio">Downloaded Audio</button>
+              <button type="button" class="pill-tab" data-lib-cat="local-video">Local Videos</button>
+              <button type="button" class="pill-tab" data-lib-cat="local-audio">Local Audio</button>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <label class="btn btn-primary btn-sm" style="cursor:pointer;">
+                + Add Local Media
+                <input type="file" id="libImportFiles" accept="video/*,audio/*" multiple style="display:none;">
+              </label>
+              <button type="button" class="btn btn-secondary btn-sm" id="btnScanFolderLibrary">Scan Selected Folder</button>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;">
+            <input type="search" class="input-control" id="libSearchInput" style="flex:1;min-width:200px;" placeholder="Search media by title or format...">
+            <select class="select-control" id="libSortSelect" aria-label="Sort Media">
+              <option value="date-desc">Sort: Newest First</option>
+              <option value="date-asc">Sort: Oldest First</option>
+              <option value="size-desc">Sort: Largest First</option>
+              <option value="size-asc">Sort: Smallest First</option>
+            </select>
+          </div>
+
+          <div id="mediaLibraryGrid" class="media-grid"></div>
+        </div>
+      </section>
+
+      <!-- 6. ADVANCED SETTINGS & ANDROID BRIDGE -->
+      <section id="view-settings" class="view-panel">
+        <div class="settings-grid">
+          <!-- Storage & Permissions -->
+          <div class="card">
+            <div class="card-header"><div class="card-title">Storage &amp; Permission System</div></div>
+            <div class="setting-row">
+              <div>
+                <div class="setting-label">Download Folder</div>
+                <div class="setting-desc" id="settingsFolderPath">Browser Default Downloads</div>
+              </div>
+              <div style="display:flex;gap:6px;">
+                <button type="button" class="btn btn-primary btn-sm" id="btnSettingsPickFolder">Select Folder</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btnSettingsResetFolder">Default</button>
+              </div>
+            </div>
+            <div class="setting-row">
+              <div>
+                <div class="setting-label">Permission Status</div>
+                <div class="setting-desc" id="settingsPermStatus">Checking browser capabilities...</div>
+              </div>
+            </div>
+            <div class="setting-row">
+              <div>
+                <div class="setting-label">Browser Storage Quota</div>
+                <div class="setting-desc" id="settingsQuotaInfo">Calculating...</div>
+              </div>
+            </div>
+            <div class="info-box" style="margin-top:10px;">
+              <strong>Browser Security Notice:</strong> File System Access API folder handles work in supported Chromium desktop browsers for the active session. Android Chrome and Firefox automatically save files to your standard device Downloads folder.
+            </div>
+          </div>
+
+          <!-- Download Preferences -->
+          <div class="card">
+            <div class="card-header"><div class="card-title">Download &amp; Media Preferences</div></div>
+            <div class="setting-row">
+              <div>
+                <div class="setting-label">Default Video Quality</div>
+                <div class="setting-desc">Preferred quality when source offers multiple variants</div>
+              </div>
+              <select class="select-control" id="setDefaultQuality">
+                <option value="original">Original Quality</option>
+                <option value="1080p">1080p</option>
+                <option value="720p">720p</option>
+                <option value="480p">480p</option>
+                <option value="360p">360p</option>
+              </select>
+            </div>
+            <div class="setting-row">
+              <div>
+                <div class="setting-label">Default Format</div>
+                <div class="setting-desc">No fake extension renaming — preserves authentic container</div>
+              </div>
+              <select class="select-control" id="setDefaultFormat">
+                <option value="original">Original Format</option>
+                <option value="mp4">MP4</option>
+                <option value="webm">WebM</option>
+                <option value="mov">MOV</option>
+              </select>
+            </div>
+            <div class="setting-row">
+              <div>
+                <div class="setting-label">Simultaneous Download Limit</div>
+                <div class="setting-desc">Maximum active concurrent streams</div>
+              </div>
+              <select class="select-control" id="setMaxConcurrent">
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+              </select>
+            </div>
+            <div class="setting-row">
+              <div>
+                <div class="setting-label">Auto Download Detected Direct Media</div>
+                <div class="setting-desc">Automatically queue authorized direct media URLs</div>
+              </div>
+              <label class="switch"><input type="checkbox" id="setAutoDownload"><span class="slider"></span></label>
+            </div>
+            <div class="setting-row">
+              <div>
+                <div class="setting-label">Download Notifications</div>
+                <div class="setting-desc">Notify when downloads complete or fail</div>
+              </div>
+              <label class="switch"><input type="checkbox" id="setNotifications"><span class="slider"></span></label>
+            </div>
+          </div>
+
+          <!-- Appearance & Privacy -->
+          <div class="card">
+            <div class="card-header"><div class="card-title">Appearance, Privacy &amp; Data</div></div>
+            <div class="setting-row">
+              <div>
+                <div class="setting-label">Dark Mode Theme</div>
+                <div class="setting-desc">Royal Navy &amp; Purple ERP dark theme</div>
+              </div>
+              <label class="switch"><input type="checkbox" id="setDarkTheme" checked><span class="slider"></span></label>
+            </div>
+            <div class="setting-row">
+              <div>
+                <div class="setting-label">Save Browser History</div>
+                <div class="setting-desc">Disabled automatically inside Private tabs</div>
+              </div>
+              <label class="switch"><input type="checkbox" id="setSaveHistory" checked><span class="slider"></span></label>
+            </div>
+            <div class="setting-row">
+              <div>
+                <div class="setting-label">Dangerous / Insecure Download Warnings</div>
+                <div class="setting-desc">Warn on non-HTTPS URLs or executable files</div>
+              </div>
+              <label class="switch"><input type="checkbox" id="setSecurityWarn" checked><span class="slider"></span></label>
+            </div>
+            <div class="setting-row">
+              <div>
+                <div class="setting-label">Browser History &amp; Cache</div>
+                <div class="setting-desc" id="settingsHistoryCount">0 history records</div>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-secondary btn-sm" id="btnSettingsClearHistory">Clear History</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btnSettingsClearCache">Clear Cache</button>
+              </div>
+            </div>
+            <div class="setting-row">
+              <div>
+                <div class="setting-label">Reset All App Data</div>
+                <div class="setting-desc">Clears downloads list, bookmarks, history &amp; settings</div>
+              </div>
+              <button type="button" class="btn btn-danger btn-sm" id="btnSettingsClearAll">Clear App Data</button>
+            </div>
+          </div>
+
+          <!-- Android WebView & Native Edition Bridge -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Android WebView &amp; Native APK Bridge</div>
+              <span class="status-chip status-active" id="bridgeStatusBadge">Web Edition</span>
+            </div>
+            <p style="font-size:12px;color:var(--text-secondary);margin-bottom:10px;line-height:1.5;">
+              Standard HTML cannot bypass browser CORS/X-Frame-Options or access Android's native <code>DownloadManager</code> directly. When wrapped inside an Android WebView APK, this app automatically connects to <code>window.MahaAndroidBridge</code> and exposes <code>window.MahaMediaBridge.onNativeMediaDetected(json)</code>.
+            </p>
+            <div class="code-block">// Android Kotlin WebView Integration Hook
+webView.addJavascriptInterface(MahaBridge(this), "MahaAndroidBridge")
+// From WebViewClient.shouldInterceptRequest():
+// webView.post { webView.evaluateJavascript(
+//   "window.MahaMediaBridge.onNativeMediaDetected({url:'...',title:'...',mime:'video/mp4'})", null
+// )}</div>
+            <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-secondary btn-sm" id="btnTestNativeBridge">Test WebView Bridge Hook</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btnCopyBridgeSpec">Copy Kotlin Interface</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- Mobile Bottom Navigation -->
+<nav class="mobile-nav" aria-label="Mobile Navigation">
+  <button type="button" class="mobile-nav-btn active" data-view="dashboard">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+    <span>ERP</span>
+  </button>
+  <button type="button" class="mobile-nav-btn" data-view="browser">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/></svg>
+    <span>Browser</span>
+  </button>
+  <button type="button" class="mobile-nav-btn" data-view="downloads">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+    <span>Downloads</span>
+  </button>
+  <button type="button" class="mobile-nav-btn" data-view="player">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+    <span>Player</span>
+  </button>
+  <button type="button" class="mobile-nav-btn" data-view="library">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m10 9 5 3-5 3V9z"/></svg>
+    <span>Library</span>
+  </button>
+  <button type="button" class="mobile-nav-btn" data-view="settings">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4"/></svg>
+    <span>Settings</span>
+  </button>
+</nav>
+
+<!-- Floating Smart Download Button -->
+<button type="button" class="fab-download" id="fabDownloadBtn" aria-label="Open Detected Media Downloads">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+  <span>Download Video</span>
+  <span class="fab-count" id="fabCount">0</span>
+</button>
+
+<!-- Toast Stack -->
+<div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+<!-- MODAL 1: SMART DOWNLOAD POPUP -->
+<div class="modal-backdrop" id="downloadModal" role="dialog" aria-modal="true" aria-labelledby="dlModalHeading">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title" id="dlModalHeading">Smart Video Download</div>
+      <button type="button" class="icon-btn" id="btnCloseDownloadModal" aria-label="Close">✕</button>
+    </div>
+
+    <!-- Multi-media selector when >1 detected -->
+    <div id="detectedListSection" style="display:none;margin-bottom:14px;">
+      <div style="font-size:12px;font-weight:700;color:var(--cyan-bright);margin-bottom:6px;">DETECTED MEDIA STREAMS (SELECT ONE)</div>
+      <div id="detectedMediaList" class="dl-list" style="max-height:150px;overflow-y:auto;"></div>
+    </div>
+
+    <!-- Selected Media Preview -->
+    <div style="display:flex;gap:12px;margin-bottom:14px;align-items:center;">
+      <div id="dlModalThumb" style="width:128px;height:76px;border-radius:10px;background:#020617;border:1px solid var(--border);overflow:hidden;flex-shrink:0;display:grid;place-items:center;font-size:11px;color:var(--cyan-bright);font-weight:700;">VIDEO</div>
+      <div style="flex:1;min-width:0;">
+        <label for="dlModalTitleInput" style="font-size:11.5px;color:var(--text-secondary);display:block;margin-bottom:4px;">Video Title / Filename</label>
+        <input type="text" class="input-control" id="dlModalTitleInput" style="width:100%;">
+        <div style="font-size:11.5px;color:var(--text-secondary);margin-top:5px;" id="dlModalSizeInfo">Estimated Size: Checking...</div>
+      </div>
+    </div>
+
+    <div id="dlModalSecurityWarn" class="notice-box" style="display:none;margin-bottom:12px;"></div>
+
+    <div style="margin-bottom:12px;">
+      <div style="font-size:12px;font-weight:700;color:var(--text-secondary);">AVAILABLE RESOLUTIONS (SOURCE-VERIFIED)</div>
+      <div class="quality-grid" id="dlModalQualities"></div>
+    </div>
+
+    <div style="margin-bottom:12px;">
+      <div style="font-size:12px;font-weight:700;color:var(--text-secondary);margin-bottom:6px;">AVAILABLE FORMAT</div>
+      <select class="select-control" id="dlModalFormatSelect" style="width:100%;"></select>
+      <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">Format conversion requires a server/native transcoding engine. Only authentic source formats are offered.</div>
+    </div>
+
+    <div style="display:flex;align-items:center;justify-content:space-between;background:var(--bg-elevated);padding:10px 12px;border-radius:10px;border:1px solid var(--border);margin-bottom:16px;gap:8px;flex-wrap:wrap;">
+      <div style="font-size:12px;">
+        <div style="color:var(--text-secondary);">Download Location</div>
+        <div style="font-weight:700;" id="dlModalLocationText">Browser Default Downloads</div>
+      </div>
+      <button type="button" class="btn btn-secondary btn-sm" id="btnModalChangeFolder">Change Folder</button>
+    </div>
+
+    <div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;">
+      <button type="button" class="btn btn-secondary" id="btnModalPreviewPlayer">Play in Pro Player</button>
+      <button type="button" class="btn btn-primary" id="btnStartSmartDownload">Start Download</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 2: FIRST-RUN STORAGE PERMISSION SETUP -->
+<div class="modal-backdrop" id="storageSetupModal" role="dialog" aria-modal="true" aria-labelledby="storageModalHeading">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title" id="storageModalHeading">Storage &amp; Download Location Setup</div>
+      <button type="button" class="icon-btn" id="btnCloseStorageModal" aria-label="Close">✕</button>
+    </div>
+    <p style="font-size:13px;color:var(--text-secondary);line-height:1.55;margin-bottom:14px;">
+      Choose where <strong>MAHA VIDEO DOWNLOADER ERP</strong> should save your videos, audio, and files. On supported Chromium desktop browsers, you can pick a dedicated folder via the File System Access API. On Android Chrome and other browsers, files save directly to your standard Downloads folder.
+    </p>
+    <div class="info-box" id="storageSetupCapabilities" style="margin-bottom:16px;">Checking browser storage APIs...</div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;">
+      <button type="button" class="btn btn-secondary" id="btnUseDefaultDownloads">Use Browser Downloads</button>
+      <button type="button" class="btn btn-primary" id="btnPickFolderFirstRun">Select Download Folder</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 3: HISTORY / BOOKMARKS / RENAME / CONFIRM -->
+<div class="modal-backdrop" id="genericModal" role="dialog" aria-modal="true" aria-labelledby="genericModalTitle">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title" id="genericModalTitle">Panel</div>
+      <button type="button" class="icon-btn" id="btnCloseGenericModal" aria-label="Close">✕</button>
+    </div>
+    <div id="genericModalBody"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ======================== SAFE STORAGE HELPER ======================== */
+  const STORAGE_KEY = 'maha_video_erp_state_v1';
+  const memoryFallback = {};
+  function safeGet(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (e) {
+      return memoryFallback[key] !== undefined ? memoryFallback[key] : fallback;
+    }
+  }
+  function safeSet(key, value) {
+    memoryFallback[key] = value;
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch (e) {
+      // Storage unavailable or quota exceeded; state remains in memory
+    }
+  }
+
+  /* ======================== DEFAULT DATA & STATE ======================== */
+  const DEFAULT_BOOKMARKS = [
+    { id: 'bm-1', title: 'Google', url: 'https://www.google.com', color: '#4285f4', icon: 'G' },
+    { id: 'bm-2', title: 'Bing', url: 'https://www.bing.com', color: '#008373', icon: 'B' },
+    { id: 'bm-3', title: 'Internet Archive', url: 'https://archive.org/details/movies', color: '#6366f1', icon: 'IA' },
+    { id: 'bm-4', title: 'Wikimedia Media', url: 'https://commons.wikimedia.org/wiki/Category:Videos', color: '#0891b2', icon: 'W' },
+    { id: 'bm-5', title: 'Pexels Videos', url: 'https://www.pexels.com/videos/', color: '#059669', icon: 'P' },
+    { id: 'bm-6', title: 'MDN Media', url: 'https://developer.mozilla.org/en-US/docs/Web/HTML/Element/video', color: '#7c3aed', icon: 'M' }
+  ];
+
+  const DEFAULT_SETTINGS = {
+    defaultQuality: 'original',
+    defaultFormat: 'original',
+    maxConcurrent: 3,
+    autoDownload: false,
+    notifications: false,
+    darkTheme: true,
+    saveHistory: true,
+    securityWarn: true,
+    storageConfigured: false
+  };
+
+  const persisted = safeGet(STORAGE_KEY, {});
+  const state = {
+    view: 'dashboard',
+    dlFilter: 'all',
+    libCategory: 'all',
+    libSearch: '',
+    libSort: 'date-desc',
+    viewportMobile: false,
+    settings: Object.assign({}, DEFAULT_SETTINGS, persisted.settings || {}),
+    bookmarks: Array.isArray(persisted.bookmarks) && persisted.bookmarks.length ? persisted.bookmarks : DEFAULT_BOOKMARKS.slice(),
+    history: Array.isArray(persisted.history) ? persisted.history : [],
+    downloads: Array.isArray(persisted.downloads) ? persisted.downloads.map(d => {
+      // Active downloads from previous closed session become paused/failed honestly
+      if (d.status === 'active' || d.status === 'queued') {
+        return Object.assign({}, d, { status: 'paused', speedBps: 0, etaSec: null });
+      }
+      return d;
+    }) : [],
+    library: Array.isArray(persisted.library) ? persisted.library : [],
+    playbackPositions: persisted.playbackPositions || {},
+    tabs: [
+      { id: 'tab-1', title: 'Home', url: 'maha://home', history: ['maha://home'], historyIdx: 0, isPrivate: false }
+    ],
+    activeTabId: 'tab-1',
+    detectedMedia: [],
+    selectedDetectedId: null,
+    selectedQualityIdx: 0,
+    dirHandle: null,
+    dirName: 'Browser Default Downloads',
+    runtimeBlobUrls: {}, // id -> objectURL (session only)
+    activeControllers: {}, // dlId -> { controller, chunks, receivedBytes, acceptRanges }
+    playerRotation: 0,
+    currentPlayerMediaId: null,
+    currentPlayerVariants: []
+  };
+
+  function persistState() {
+    safeSet(STORAGE_KEY, {
+      settings: state.settings,
+      bookmarks: state.bookmarks,
+      history: state.history.slice(0, 200),
+      downloads: state.downloads.slice(0, 200).map(d => ({
+        id: d.id, title: d.title, url: d.url, format: d.format, quality: d.quality,
+        status: d.status, progress: d.progress, totalBytes: d.totalBytes,
+        receivedBytes: d.receivedBytes, date: d.date, location: d.location,
+        mime: d.mime, error: d.error || ''
+      })),
+      library: state.library.slice(0, 200).map(m => ({
+        id: m.id, title: m.title, category: m.category, format: m.format,
+        size: m.size, date: m.date, sourceUrl: m.sourceUrl || '', thumb: m.thumb || '',
+        mime: m.mime || ''
+      })),
+      playbackPositions: state.playbackPositions
+    });
+  }
+
+  /* ======================== UTILITIES ======================== */
+  function uid(prefix) {
+    return prefix + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
+  }
+  function escapeHtml(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function formatBytes(bytes) {
+    if (!bytes || bytes <= 0 || isNaN(bytes)) return '0 B';
+    const units = ['B', 'KB', 'MB', 'GB', 'TB'];
+    const i = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), units.length - 1);
+    return (bytes / Math.pow(1024, i)).toFixed(i === 0 ? 0 : 2) + ' ' + units[i];
+  }
+  function formatTime(sec) {
+    if (!sec || !isFinite(sec) || sec < 0) return '00:00';
+    const s = Math.floor(sec);
+    const h = Math.floor(s / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    const r = s % 60;
+    if (h > 0) return h + ':' + String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+    return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+  }
+  function formatDate(ts) {
+    try { return new Date(ts).toLocaleString(); } catch (e) { return ''; }
+  }
+  function sanitizeFilename(name) {
+    return String(name || 'video_download').replace(/[\\/:*?"<>|]+/g, '_').trim().slice(0, 120) || 'media_file';
+  }
+  function getExtFromUrl(url, mime) {
+    const clean = String(url || '').split('?')[0].split('#')[0].toLowerCase();
+    const m = clean.match(/\.(mp4|webm|mov|m4v|ogg|ogv|mp3|m4a|m3u8|mpd)$/);
+    if (m) return m[1];
+    if (mime) {
+      if (mime.includes('webm')) return 'webm';
+      if (mime.includes('quicktime')) return 'mov';
+      if (mime.includes('ogg')) return 'ogg';
+      if (mime.includes('mpeg') || mime.includes('mp3')) return 'mp3';
+      if (mime.includes('mp4') && mime.includes('audio')) return 'm4a';
+      if (mime.includes('mpegurl')) return 'm3u8';
+      if (mime.includes('dash')) return 'mpd';
+    }
+    return 'mp4';
+  }
+  function isMediaUrl(url) {
+    return /\.(mp4|webm|mov|m4v|ogg|ogv|mp3|m4a|m3u8|mpd)(\?.*|#.*)?$/i.test(String(url || ''));
+  }
+  function isAudioFormat(ext, mime) {
+    return ['mp3', 'm4a', 'ogg'].includes(String(ext || '').toLowerCase()) || String(mime || '').startsWith('audio/');
+  }
+
+  function showToast(msg, type) {
+    const stack = document.getElementById('toastStack');
+    if (!stack) return;
+    const el = document.createElement('div');
+    el.className = 'toast ' + (type || 'info');
+    el.textContent = msg;
+    stack.appendChild(el);
+    setTimeout(() => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateX(12px)';
+      setTimeout(() => el.remove(), 220);
+    }, 3400);
+  }
+
+  function sendNotification(title, body) {
+    showToast(title + ': ' + body, 'success');
+    if (state.settings.notifications && 'Notification' in window && Notification.permission === 'granted') {
+      try { new Notification(title, { body: body }); } catch (e) {}
+    }
+  }
+
+  /* ======================== ENVIRONMENT DETECTION ======================== */
+  function detectEnvironment() {
+    const ua = navigator.userAgent || '';
+    const isAndroid = /Android/i.test(ua);
+    const isChrome = /Chrome/i.test(ua) && !/Edg/i.test(ua);
+    const hasNativeBridge = typeof window.MahaAndroidBridge === 'object' && window.MahaAndroidBridge !== null;
+    const hasFS = typeof window.showDirectoryPicker === 'function';
+
+    let label = 'Web Browser Edition';
+    if (hasNativeBridge) label = 'Android Native WebView';
+    else if (isAndroid && isChrome) label = 'Android Chrome Edition';
+    else if (isAndroid) label = 'Android Mobile Browser';
+    else if (isChrome) label = 'Desktop Chrome Edition';
+
+    document.getElementById('envBadge').textContent = label;
+    document.getElementById('bridgeStatusBadge').textContent = hasNativeBridge ? 'Native Connected' : 'HTML Web Edition';
+
+    const permText = hasFS
+      ? (state.dirHandle ? 'Read/Write Folder Granted (' + state.dirName + ')' : 'File System Access API Supported (Click Select Folder)')
+      : 'Standard Browser Downloads (File System Access API not supported in this browser)';
+    document.getElementById('settingsPermStatus').textContent = permText;
+    document.getElementById('storageSetupCapabilities').innerHTML =
+      '<strong>Detected Runtime:</strong> ' + escapeHtml(label) + '<br>' +
+      '<strong>Folder Picker API:</strong> ' + (hasFS ? 'Available (One-click folder selection supported)' : 'Not available on this browser — will use standard Downloads folder safely.');
+
+    updateStorageQuota();
+  }
+
+  async function updateStorageQuota() {
+    const quotaEl = document.getElementById('settingsQuotaInfo');
+    const barEl = document.getElementById('sidebarStorageBar');
+    const pctEl = document.getElementById('sidebarStoragePct');
+    if (navigator.storage && typeof navigator.storage.estimate === 'function') {
+      try {
+        const est = await navigator.storage.estimate();
+        const used = est.usage || 0;
+        const quota = est.quota || 0;
+        const pct = quota > 0 ? Math.min(100, Math.round((used / quota) * 100)) : 0;
+        quotaEl.textContent = formatBytes(used) + ' used of ' + formatBytes(quota) + ' available (' + pct + '%)';
+        barEl.style.width = Math.max(pct, used > 0 ? 4 : 0) + '%';
+        pctEl.textContent = pct + '%';
+        return;
+      } catch (e) {}
+    }
+    quotaEl.textContent = 'Browser does not report storage quota.';
+    pctEl.textContent = 'N/A';
+  }
+
+  /* ======================== NAVIGATION & THEME ======================== */
+  const VIEW_TITLES = {
+    dashboard: 'ERP Dashboard',
+    browser: 'Universal Smart Browser',
+    downloads: 'Advanced Download Manager',
+    player: 'Professional Video Player',
+    library: 'Media Library',
+    settings: 'Settings & Android Bridge'
+  };
+
+  function switchView(viewName) {
+    if (!VIEW_TITLES[viewName]) return;
+    state.view = viewName;
+    document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
+    const target = document.getElementById('view-' + viewName);
+    if (target) target.classList.add('active');
+
+    document.querySelectorAll('[data-view]').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.view === viewName);
+    });
+    document.getElementById('headerViewTitle').textContent = VIEW_TITLES[viewName];
+
+    if (viewName === 'dashboard') renderDashboard();
+    if (viewName === 'downloads') renderDownloads();
+    if (viewName === 'library') renderLibrary();
+    if (viewName === 'settings') renderSettings();
+  }
+
+  function applyTheme() {
+    document.documentElement.setAttribute('data-theme', state.settings.darkTheme ? 'dark' : 'light');
+    const chk = document.getElementById('setDarkTheme');
+    if (chk) chk.checked = !!state.settings.darkTheme;
+    if (state.view === 'dashboard') drawDashboardChart();
+  }
+
+  /* ======================== STORAGE PERMISSION SYSTEM ======================== */
+  async function pickDownloadFolder() {
+    if (typeof window.showDirectoryPicker !== 'function') {
+      showToast('This browser uses the default Downloads folder (File System Access API not available).', 'warning');
+      state.settings.storageConfigured = true;
+      persistState();
+      closeModal('storageSetupModal');
+      return;
+    }
+    try {
+      const handle = await window.showDirectoryPicker({ mode: 'readwrite' });
+      state.dirHandle = handle;
+      state.dirName = handle.name || 'Selected Folder';
+      state.settings.storageConfigured = true;
+      persistState();
+      updateFolderLabels();
+      detectEnvironment();
+      closeModal('storageSetupModal');
+      showToast('Download folder set to: ' + state.dirName, 'success');
+    } catch (e) {
+      if (e && e.name !== 'AbortError') {
+        showToast('Could not access folder: ' + e.message, 'error');
+      }
+    }
+  }
+
+  function resetDownloadFolder() {
+    state.dirHandle = null;
+    state.dirName = 'Browser Default Downloads';
+    state.settings.storageConfigured = true;
+    persistState();
+    updateFolderLabels();
+    detectEnvironment();
+    showToast('Using standard browser Downloads folder.', 'info');
+  }
+
+  function updateFolderLabels() {
+    document.getElementById('sidebarFolderLabel').textContent = state.dirName;
+    document.getElementById('settingsFolderPath').textContent = state.dirName;
+    document.getElementById('dlModalLocationText').textContent = state.dirName;
+    document.getElementById('headerFolderBtnText').textContent = state.dirHandle ? state.dirName.slice(0, 12) : 'Folder';
+  }
+
+  /* ======================== UNIVERSAL SMART BROWSER ======================== */
+  function getActiveTab() {
+    return state.tabs.find(t => t.id === state.activeTabId) || state.tabs[0];
+  }
+
+  function renderTabs() {
+    const strip = document.getElementById('browserTabsStrip');
+    strip.innerHTML = '';
+    state.tabs.forEach(tab => {
+      const el = document.createElement('div');
+      el.className = 'browser-tab' + (tab.id === state.activeTabId ? ' active' : '') + (tab.isPrivate ? ' private' : '');
+      el.innerHTML =
+        (tab.isPrivate ? '<span title="Private Tab" style="color:#c084fc;font-weight:800;">P</span>' : '') +
+        '<span class="tab-title">' + escapeHtml(tab.title || 'New Tab') + '</span>' +
+        '<button type="button" class="tab-close" data-close-tab="' + escapeHtml(tab.id) + '" aria-label="Close tab">×</button>';
+      el.addEventListener('click', (e) => {
+        if (e.target.closest('[data-close-tab]')) return;
+        state.activeTabId = tab.id;
+        renderBrowserTabView();
+      });
+      strip.appendChild(el);
+    });
+
+    const addBtn = document.createElement('button');
+    addBtn.type = 'button';
+    addBtn.className = 'icon-btn';
+    addBtn.style.width = '32px';
+    addBtn.style.height = '32px';
+    addBtn.title = 'New Tab';
+    addBtn.textContent = '+';
+    addBtn.addEventListener('click', () => createNewTab(false));
+    strip.appendChild(addBtn);
+
+    strip.querySelectorAll('[data-close-tab]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        closeTab(btn.dataset.closeTab);
+      });
+    });
+  }
+
+  function createNewTab(isPrivate, initialUrl) {
+    const tab = {
+      id: uid('tab'),
+      title: isPrivate ? 'Private Home' : 'Home',
+      url: 'maha://home',
+      history: ['maha://home'],
+      historyIdx: 0,
+      isPrivate: !!isPrivate
+    };
+    state.tabs.push(tab);
+    state.activeTabId = tab.id;
+    renderBrowserTabView();
+    if (initialUrl) navigateCurrentTab(initialUrl);
+    if (isPrivate) showToast('Private tab opened — history will not be saved.', 'info');
+  }
+
+  function closeTab(tabId) {
+    if (state.tabs.length <= 1) {
+      const only = state.tabs[0];
+      only.url = 'maha://home';
+      only.title = only.isPrivate ? 'Private Home' : 'Home';
+      only.history = ['maha://home'];
+      only.historyIdx = 0;
+      renderBrowserTabView();
+      return;
+    }
+    const idx = state.tabs.findIndex(t => t.id === tabId);
+    state.tabs.splice(idx, 1);
+    if (state.activeTabId === tabId) {
+      state.activeTabId = state.tabs[Math.max(0, idx - 1)].id;
+    }
+    renderBrowserTabView();
+  }
+
+  function normalizeInputToUrl(raw) {
+    const val = String(raw || '').trim();
+    if (!val || val === 'maha://home') return 'maha://home';
+    if (/^https?:\/\//i.test(val) || /^blob:/i.test(val)) return val;
+    if (/^[a-z0-9-]+(\.[a-z0-9-]+)+(\/.*)?$/i.test(val) && !val.includes(' ')) {
+      return 'https://' + val;
+    }
+    const engine = document.getElementById('searchEngineSelect').value;
+    if (engine === 'bing') return 'https://www.bing.com/search?q=' + encodeURIComponent(val);
+    return 'https://www.google.com/search?q=' + encodeURIComponent(val);
+  }
+
+  function navigateCurrentTab(rawInput, skipHistoryPush) {
+    const tab = getActiveTab();
+    const url = normalizeInputToUrl(rawInput);
+
+    // If direct media URL, inspect immediately
+    if (url !== 'maha://home' && isMediaUrl(url)) {
+      inspectMediaUrl(url, decodeURIComponent(url.split('/').pop().split('?')[0] || 'Detected Media'));
+      return;
+    }
+
+    tab.url = url;
+    if (url === 'maha://home') {
+      tab.title = tab.isPrivate ? 'Private Home' : 'Home';
+    } else {
+      try { tab.title = new URL(url).hostname.replace(/^www\./, ''); } catch (e) { tab.title = url.slice(0, 24); }
+    }
+
+    if (!skipHistoryPush) {
+      tab.history = tab.history.slice(0, tab.historyIdx + 1);
+      tab.history.push(url);
+      tab.historyIdx = tab.history.length - 1;
+    }
+
+    if (url !== 'maha://home' && !tab.isPrivate && state.settings.saveHistory) {
+      state.history.unshift({ id: uid('hist'), title: tab.title, url: url, date: Date.now() });
+      state.history = state.history.slice(0, 200);
+      persistState();
+    }
+
+    renderBrowserTabView();
+  }
+
+  function renderBrowserTabView() {
+    renderTabs();
+    const tab = getActiveTab();
+    const addr = document.getElementById('addressInput');
+    const homeEl = document.getElementById('browserHomePage');
+    const iframe = document.getElementById('browserIframe');
+    const banner = document.getElementById('assistBanner');
+
+    addr.value = tab.url === 'maha://home' ? '' : tab.url;
+    document.getElementById('btnNavBack').disabled = tab.historyIdx <= 0;
+    document.getElementById('btnNavForward').disabled = tab.historyIdx >= tab.history.length - 1;
+
+    const isBm = state.bookmarks.some(b => b.url === tab.url);
+    document.getElementById('btnToggleBookmark').classList.toggle('active', isBm);
+
+    const blockedOverlay = document.getElementById('iframeBlockedOverlay');
+    const isKnownBlockedHost = (u) => {
+      try {
+        const h = new URL(u).hostname.toLowerCase();
+        return /(^|\.)(google\.com|google\.co\.in|bing\.com|youtube\.com|youtu\.be|instagram\.com|facebook\.com|fb\.com|twitter\.com|x\.com|tiktok\.com|pexels\.com|vimeo\.com)$/.test(h);
+      } catch (e) { return false; }
+    };
+
+    if (tab.url === 'maha://home') {
+      homeEl.style.display = 'block';
+      iframe.style.display = 'none';
+      if (blockedOverlay) blockedOverlay.style.display = 'none';
+      iframe.src = 'about:blank';
+      banner.classList.remove('visible');
+    } else if (!tab.forceIframe && isKnownBlockedHost(tab.url)) {
+      homeEl.style.display = 'none';
+      iframe.style.display = 'none';
+      iframe.src = 'about:blank';
+      banner.classList.add('visible');
+      document.getElementById('assistModeChip').textContent = 'Blocked by Site Policy';
+      if (blockedOverlay) {
+        blockedOverlay.style.display = 'block';
+        document.getElementById('blockedSiteTitle').textContent = tab.title + ' blocks HTML iframe embedding';
+      }
+    } else {
+      homeEl.style.display = 'none';
+      if (blockedOverlay) blockedOverlay.style.display = 'none';
+      iframe.style.display = 'block';
+      banner.classList.add('visible');
+      document.getElementById('assistModeChip').textContent = tab.isPrivate ? 'Private Web View' : 'Web View';
+      iframe.src = tab.url;
+    }
+    renderQuickAccess();
+  }
+
+  function renderQuickAccess() {
+    const html = state.bookmarks.map(b =>
+      '<button type="button" class="quick-tile" data-open-url="' + escapeHtml(b.url) + '">' +
+        '<div class="quick-icon" style="background:' + escapeHtml(b.color || '#4f46e5') + ';">' + escapeHtml(b.icon || b.title.charAt(0).toUpperCase()) + '</div>' +
+        '<span style="max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + escapeHtml(b.title) + '</span>' +
+      '</button>'
+    ).join('');
+
+    const bGrid = document.getElementById('browserQuickGrid');
+    const dGrid = document.getElementById('dashFavorites');
+    if (bGrid) bGrid.innerHTML = html;
+    if (dGrid) dGrid.innerHTML = html;
+
+    document.querySelectorAll('[data-open-url]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        switchView('browser');
+        navigateCurrentTab(btn.dataset.openUrl);
+      });
+    });
+  }
+
+  function updateSearchSuggestions(query) {
+    const box = document.getElementById('suggestionsBox');
+    const q = String(query || '').trim().toLowerCase();
+    if (!q) { box.classList.remove('open'); return; }
+
+    const items = [];
+    state.bookmarks.filter(b => b.title.toLowerCase().includes(q) || b.url.toLowerCase().includes(q))
+      .slice(0, 3).forEach(b => items.push({ label: b.title, sub: b.url, url: b.url, tag: 'Bookmark' }));
+    state.history.filter(h => h.title.toLowerCase().includes(q) || h.url.toLowerCase().includes(q))
+      .slice(0, 3).forEach(h => items.push({ label: h.title, sub: h.url, url: h.url, tag: 'History' }));
+    items.push({ label: 'Search Google for "' + query + '"', sub: 'google.com', url: 'https://www.google.com/search?q=' + encodeURIComponent(query), tag: 'Google' });
+    items.push({ label: 'Search Bing for "' + query + '"', sub: 'bing.com', url: 'https://www.bing.com/search?q=' + encodeURIComponent(query), tag: 'Bing' });
+
+    box.innerHTML = items.map((it, idx) =>
+      '<div class="suggestion-item" data-sug-idx="' + idx + '">' +
+        '<div style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><strong>' + escapeHtml(it.label) + '</strong> <span style="color:var(--text-muted);font-size:11px;">' + escapeHtml(it.sub) + '</span></div>' +
+        '<span class="status-chip status-active">' + escapeHtml(it.tag) + '</span>' +
+      '</div>'
+    ).join('');
+    box.classList.add('open');
+
+    box.querySelectorAll('[data-sug-idx]').forEach(el => {
+      el.addEventListener('click', () => {
+        const chosen = items[Number(el.dataset.sugIdx)];
+        box.classList.remove('open');
+        if (chosen) navigateCurrentTab(chosen.url);
+      });
+    });
+  }
+
+  /* ======================== SMART VIDEO DETECTION SYSTEM ======================== */
+  function captureVideoThumbnail(videoEl) {
+    try {
+      if (!videoEl || videoEl.readyState < 2 || !videoEl.videoWidth) return '';
+      const canvas = document.createElement('canvas');
+      canvas.width = 240;
+      canvas.height = Math.round((videoEl.videoHeight / videoEl.videoWidth) * 240) || 135;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(videoEl, 0, 0, canvas.width, canvas.height);
+      return canvas.toDataURL('image/jpeg', 0.72);
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function registerDetectedMedia(item) {
+    // DRM / EME check
+    if (item.drmProtected) {
+      showToast('DRM-protected media detected. Download disabled to respect rights & security.', 'warning');
+      return null;
+    }
+    const existing = state.detectedMedia.find(m => m.url === item.url);
+    if (existing) {
+      if (item.thumb && !existing.thumb) existing.thumb = item.thumb;
+      if (item.sizeBytes && !existing.sizeBytes) existing.sizeBytes = item.sizeBytes;
+      if (item.qualities && item.qualities.length > existing.qualities.length) existing.qualities = item.qualities;
+      updateDetectionBadges();
+      return existing;
+    }
+
+    const entry = {
+      id: uid('det'),
+      title: item.title || 'Detected Video',
+      url: item.url,
+      format: item.format || getExtFromUrl(item.url, item.mime),
+      mime: item.mime || (isAudioFormat(item.format) ? 'audio/mpeg' : 'video/mp4'),
+      sizeBytes: item.sizeBytes || 0,
+      thumb: item.thumb || '',
+      qualities: item.qualities && item.qualities.length ? item.qualities : [{ label: 'Original Quality', url: item.url, sizeBytes: item.sizeBytes || 0 }],
+      sourceType: item.sourceType || 'HTML5 Media',
+      detectedAt: Date.now()
+    };
+
+    state.detectedMedia.unshift(entry);
+    updateDetectionBadges();
+
+    if (state.settings.autoDownload && entry.format !== 'm3u8' && entry.format !== 'mpd') {
+      startRealDownload(entry, entry.qualities[0], entry.title);
+    }
+    return entry;
+  }
+
+  function updateDetectionBadges() {
+    const count = state.detectedMedia.length;
+    document.getElementById('badgeDetected').textContent = String(count);
+    document.getElementById('fabCount').textContent = String(count);
+    document.getElementById('fabDownloadBtn').classList.toggle('visible', count > 0);
+  }
+
+  function scanDomMediaElements() {
+    let found = 0;
+    document.querySelectorAll('#mediaLabGrid video, #proVideo').forEach(v => {
+      const src = v.currentSrc || v.src;
+      if (!src) return;
+      if (v.mediaKeys) {
+        showToast('Encrypted/DRM video skipped.', 'warning');
+        return;
+      }
+      const resLabel = v.videoWidth && v.videoHeight
+        ? 'Original (' + v.videoWidth + '×' + v.videoHeight + ')'
+        : 'Original Quality';
+      const ext = getExtFromUrl(src, '');
+      const item = registerDetectedMedia({
+        title: v.dataset.title || decodeURIComponent(src.split('/').pop().split('?')[0] || 'HTML5 Video'),
+        url: src,
+        format: ext,
+        thumb: captureVideoThumbnail(v),
+        qualities: [{ label: resLabel, url: src, sizeBytes: 0 }],
+        sourceType: src.startsWith('blob:') ? 'Authorized Blob Media' : 'HTML5 Video Element'
+      });
+      if (item) {
+        found++;
+        probeContentLength(item);
+      }
+    });
+    return found;
+  }
+
+  async function probeContentLength(mediaItem) {
+    if (!mediaItem || !mediaItem.url || mediaItem.url.startsWith('blob:')) return;
+    if (!mediaItem.url.startsWith('https://')) return;
+    try {
+      const res = await fetch(mediaItem.url, { method: 'HEAD' });
+      if (res.ok) {
+        const len = Number(res.headers.get('content-length') || 0);
+        const ct = res.headers.get('content-type') || '';
+        if (len > 0) {
+          mediaItem.sizeBytes = len;
+          if (mediaItem.qualities[0]) mediaItem.qualities[0].sizeBytes = len;
+        }
+        if (ct) mediaItem.mime = ct.split(';')[0];
+        if (state.selectedDetectedId === mediaItem.id) {
+          document.getElementById('dlModalSizeInfo').textContent =
+            'Estimated Size: ' + (mediaItem.sizeBytes ? formatBytes(mediaItem.sizeBytes) : 'Unknown (Server did not report size)');
+        }
+      }
+    } catch (e) {
+      // Cross-origin HEAD blocked; keep size honest as unknown
+    }
+  }
+
+  async function inspectMediaUrl(url, titleHint) {
+    const cleanUrl = String(url || '').trim();
+    if (!cleanUrl) return;
+    const ext = getExtFromUrl(cleanUrl, '');
+    const title = titleHint || decodeURIComponent(cleanUrl.split('/').pop().split('?')[0] || 'Media Stream');
+
+    let qualities = [{ label: 'Original Quality', url: cleanUrl, sizeBytes: 0 }];
+    let sourceType = 'Direct Media URL';
+
+    // Parse HLS (.m3u8) or DASH (.mpd) manifests when CORS-accessible
+    if (ext === 'm3u8' && cleanUrl.startsWith('https://')) {
+      sourceType = 'HLS Stream (.m3u8)';
+      try {
+        const resp = await fetch(cleanUrl);
+        if (resp.ok) {
+          const text = await resp.text();
+          if (text.includes('EXT-X-KEY') && !text.includes('METHOD=NONE')) {
+            showToast('Encrypted HLS stream detected. Encrypted/DRM streams are not bypassed.', 'warning');
+            return;
+          }
+          const lines = text.split(/\r?\n/);
+          const parsed = [];
+          for (let i = 0; i < lines.length; i++) {
+            if (lines[i].startsWith('#EXT-X-STREAM-INF')) {
+              const resMatch = lines[i].match(/RESOLUTION=(\d+)x(\d+)/);
+              const bwMatch = lines[i].match(/BANDWIDTH=(\d+)/);
+              const nextUrl = lines[i + 1] ? new URL(lines[i + 1].trim(), cleanUrl).href : cleanUrl;
+              const label = resMatch ? (resMatch[2] + 'p (' + resMatch[1] + '×' + resMatch[2] + ')')
+                : (bwMatch ? Math.round(Number(bwMatch[1]) / 1000) + ' kbps' : 'Variant ' + (parsed.length + 1));
+              parsed.push({ label: label, url: nextUrl, sizeBytes: 0 });
+            }
+          }
+          if (parsed.length) qualities = parsed;
+        }
+      } catch (e) {
+        showToast('HLS manifest inspected via URL (CORS restricted detailed variant parsing).', 'info');
+      }
+    } else if (ext === 'mpd' && cleanUrl.startsWith('https://')) {
+      sourceType = 'DASH Manifest (.mpd)';
+      try {
+        const resp = await fetch(cleanUrl);
+        if (resp.ok) {
+          const xmlText = await resp.text();
+          if (/ContentProtection/i.test(xmlText)) {
+            showToast('DRM-protected DASH manifest detected. Download disabled.', 'warning');
+            return;
+          }
+          const doc = new DOMParser().parseFromString(xmlText, 'application/xml');
+          const reps = Array.from(doc.querySelectorAll('Representation'));
+          const parsed = [];
+          reps.forEach(r => {
+            const h = r.getAttribute('height');
+            const w = r.getAttribute('width');
+            if (h) parsed.push({ label: h + 'p' + (w ? ' (' + w + '×' + h + ')' : ''), url: cleanUrl, sizeBytes: 0 });
+          });
+          if (parsed.length) qualities = parsed;
+        }
+      } catch (e) {
+        showToast('DASH manifest added (CORS restricted XML inspection).', 'info');
+      }
+    }
+
+    const item = registerDetectedMedia({
+      title: title,
+      url: cleanUrl,
+      format: ext,
+      qualities: qualities,
+      sourceType: sourceType
+    });
+    if (item) {
+      await probeContentLength(item);
+      openSmartDownloadModal(item.id);
+    }
+  }
+
+  /* Offline Real Test Video Generator (Canvas + MediaRecorder) */
+  function generateOfflineTestVideo() {
+    if (typeof MediaRecorder === 'undefined') {
+      showToast('MediaRecorder is not supported in this browser.', 'warning');
+      return;
+    }
+    showToast('Generating 3-second real WebM test video...', 'info');
+    const canvas = document.createElement('canvas');
+    canvas.width = 640;
+    canvas.height = 360;
+    const ctx = canvas.getContext('2d');
+    const stream = canvas.captureStream(30);
+    const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp8') ? 'video/webm;codecs=vp8' : 'video/webm';
+    const recorder = new MediaRecorder(stream, { mimeType: mime });
+    const chunks = [];
+    recorder.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+    recorder.onstop = () => {
+      const blob = new Blob(chunks, { type: 'video/webm' });
+      const blobUrl = URL.createObjectURL(blob);
+      const thumb = canvas.toDataURL('image/jpeg', 0.75);
+      const item = registerDetectedMedia({
+        title: 'MAHA_Offline_Test_360p.webm',
+        url: blobUrl,
+        format: 'webm',
+        mime: 'video/webm',
+        sizeBytes: blob.size,
+        thumb: thumb,
+        qualities: [{ label: 'Original (640×360)', url: blobUrl, sizeBytes: blob.size }],
+        sourceType: 'Authorized Local Blob'
+      });
+      if (item) {
+        showToast('Real WebM video generated (' + formatBytes(blob.size) + ') & detected!', 'success');
+        openSmartDownloadModal(item.id);
+      }
+    };
+    recorder.start();
+    let frame = 0;
+    const timer = setInterval(() => {
+      const grad = ctx.createLinearGradient(0, 0, 640, 360);
+      grad.addColorStop(0, '#0f172a');
+      grad.addColorStop(0.5, '#4f46e5');
+      grad.addColorStop(1, '#06b6d4');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 640, 360);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 28px sans-serif';
+      ctx.fillText('MAHA VIDEO DOWNLOADER ERP', 92, 155);
+      ctx.font = '18px monospace';
+      ctx.fillStyle = '#22d3ee';
+      ctx.fillText('Real Offline Test Stream — Frame ' + String(frame).padStart(2, '0'), 145, 200);
+      ctx.beginPath();
+      ctx.arc(100 + (frame * 5) % 440, 270, 16, 0, Math.PI * 2);
+      ctx.fill();
+      frame++;
+      if (frame >= 75) {
+        clearInterval(timer);
+        recorder.stop();
+      }
+    }, 33);
+  }
+
+  /* Android WebView Native Bridge Listener */
+  window.MahaMediaBridge = {
+    onNativeMediaDetected: function (payload) {
+      try {
+        const data = typeof payload === 'string' ? JSON.parse(payload) : payload;
+        if (!data || !data.url) return;
+        const ext = getExtFromUrl(data.url, data.mime);
+        registerDetectedMedia({
+          title: data.title || 'Android WebView Video',
+          url: data.url,
+          format: ext,
+          mime: data.mime || 'video/mp4',
+          sizeBytes: Number(data.sizeBytes || 0),
+          qualities: data.qualities || [{ label: data.resolution || 'Original Quality', url: data.url, sizeBytes: Number(data.sizeBytes || 0) }],
+          sourceType: 'Android WebView Interceptor'
+        });
+        showToast('Media detected via Android WebView Bridge!', 'success');
+      } catch (e) {}
+    }
+  };
+
+  /* ======================== SMART DOWNLOAD POPUP ======================== */
+  function openSmartDownloadModal(mediaId) {
+    if (!state.detectedMedia.length) {
+      showToast('No media detected yet. Play a video or paste a direct media URL.', 'info');
+      return;
+    }
+    state.selectedDetectedId = mediaId || state.detectedMedia[0].id;
+    state.selectedQualityIdx = 0;
+    renderSmartDownloadModal();
+    openModal('downloadModal');
+  }
+
+  function renderSmartDownloadModal() {
+    const item = state.detectedMedia.find(m => m.id === state.selectedDetectedId) || state.detectedMedia[0];
+    if (!item) return;
+
+    const listSec = document.getElementById('detectedListSection');
+    const listEl = document.getElementById('detectedMediaList');
+    if (state.detectedMedia.length > 1) {
+      listSec.style.display = 'block';
+      listEl.innerHTML = state.detectedMedia.map(m =>
+        '<button type="button" class="dl-item" data-pick-det="' + escapeHtml(m.id) + '" style="text-align:left;padding:8px 10px;' +
+        (m.id === item.id ? 'border-color:var(--cyan-bright);background:rgba(6,182,212,0.14);' : '') + '">' +
+          '<div style="display:flex;justify-content:space-between;gap:8px;width:100%;">' +
+            '<span style="font-size:12.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + escapeHtml(m.title) + '</span>' +
+            '<span class="status-chip status-active">' + escapeHtml(m.format.toUpperCase()) + '</span>' +
+          '</div>' +
+          '<span style="font-size:11px;color:var(--text-secondary);">' + escapeHtml(m.sourceType) + '</span>' +
+        '</button>'
+      ).join('');
+      listEl.querySelectorAll('[data-pick-det]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedDetectedId = btn.dataset.pickDet;
+          state.selectedQualityIdx = 0;
+          renderSmartDownloadModal();
+        });
+      });
+    } else {
+      listSec.style.display = 'none';
+    }
+
+    const thumbBox = document.getElementById('dlModalThumb');
+    thumbBox.innerHTML = item.thumb
+      ? '<img src="' + item.thumb + '" alt="Thumbnail" style="width:100%;height:100%;object-fit:cover;">'
+      : '<span>' + escapeHtml(item.format.toUpperCase()) + '</span>';
+
+    document.getElementById('dlModalTitleInput').value = item.title;
+    const q = item.qualities[state.selectedQualityIdx] || item.qualities[0];
+    const sz = (q && q.sizeBytes) || item.sizeBytes;
+    document.getElementById('dlModalSizeInfo').textContent =
+      'Estimated Size: ' + (sz ? formatBytes(sz) : 'Unknown (Server did not report size)');
+
+    // Security warning check
+    const warnBox = document.getElementById('dlModalSecurityWarn');
+    const warns = [];
+    if (state.settings.securityWarn && /^http:\/\//i.test(item.url)) {
+      warns.push('Insecure HTTP link detected. Prefer HTTPS sources whenever possible.');
+    }
+    if (/\.(exe|apk|bat|sh|msi|dmg)(\?|$)/i.test(item.url)) {
+      warns.push('Executable file extension detected. Only download files from trusted sources.');
+    }
+    if (item.format === 'm3u8' || item.format === 'mpd') {
+      warns.push('HLS/DASH manifest detected. Standard browsers save the playlist/manifest file; full segmented muxing requires Android Native/FFmpeg.');
+    }
+    if (warns.length) {
+      warnBox.style.display = 'block';
+      warnBox.textContent = warns.join(' ');
+    } else {
+      warnBox.style.display = 'none';
+    }
+
+    // Source-verified qualities only
+    const qContainer = document.getElementById('dlModalQualities');
+    qContainer.innerHTML = item.qualities.map((qv, idx) =>
+      '<button type="button" class="quality-opt' + (idx === state.selectedQualityIdx ? ' selected' : '') + '" data-q-idx="' + idx + '">' +
+        escapeHtml(qv.label) +
+      '</button>'
+    ).join('');
+    qContainer.querySelectorAll('[data-q-idx]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.selectedQualityIdx = Number(btn.dataset.qIdx);
+        renderSmartDownloadModal();
+      });
+    });
+
+    // Authentic format only
+    const fmtSelect = document.getElementById('dlModalFormatSelect');
+    const extUpper = item.format.toUpperCase();
+    fmtSelect.innerHTML = '<option value="' + escapeHtml(item.format) + '">Original Format (' + escapeHtml(extUpper) + ')</option>';
+
+    document.getElementById('dlModalLocationText').textContent = state.dirName;
+  }
+
+  /* ======================== ADVANCED DOWNLOAD MANAGER ======================== */
+  function startRealDownload(mediaItem, qualityObj, customTitle) {
+    const targetUrl = (qualityObj && qualityObj.url) || mediaItem.url;
+    const ext = getExtFromUrl(targetUrl, mediaItem.mime);
+    let finalTitle = sanitizeFilename(customTitle || mediaItem.title);
+    if (!finalTitle.toLowerCase().endsWith('.' + ext)) finalTitle += '.' + ext;
+
+    // Android Native DownloadManager handoff if inside WebView wrapper
+    if (window.MahaAndroidBridge && typeof window.MahaAndroidBridge.startDownload === 'function') {
+      try {
+        window.MahaAndroidBridge.startDownload(targetUrl, finalTitle, mediaItem.mime || 'video/mp4');
+        showToast('Handed off to Android Native DownloadManager: ' + finalTitle, 'success');
+        return;
+      } catch (e) {}
+    }
+
+    const dl = {
+      id: uid('dl'),
+      title: finalTitle,
+      url: targetUrl,
+      format: ext.toUpperCase(),
+      quality: (qualityObj && qualityObj.label) || 'Original Quality',
+      status: 'queued',
+      progress: 0,
+      totalBytes: (qualityObj && qualityObj.sizeBytes) || mediaItem.sizeBytes || 0,
+      receivedBytes: 0,
+      speedBps: 0,
+      etaSec: null,
+      date: Date.now(),
+      location: state.dirName,
+      mime: mediaItem.mime || 'application/octet-stream',
+      thumb: mediaItem.thumb || '',
+      error: ''
+    };
+
+    state.downloads.unshift(dl);
+    persistState();
+    updateAllBadges();
+    processDownloadQueue();
+    if (state.view === 'downloads') renderDownloads();
+    if (state.view === 'dashboard') renderDashboard();
+    showToast('Download added: ' + finalTitle, 'info');
+  }
+
+  function processDownloadQueue() {
+    const activeCount = state.downloads.filter(d => d.status === 'active').length;
+    const slots = Math.max(0, Number(state.settings.maxConcurrent || 3) - activeCount);
+    if (slots <= 0) return;
+
+    const queued = state.downloads.filter(d => d.status === 'queued').slice(0, slots);
+    queued.forEach(dl => runDownloadStream(dl, false));
+  }
+
+  async function runDownloadStream(dl, isResume) {
+    dl.status = 'active';
+    dl.error = '';
+    updateAllBadges();
+    renderDownloadsIfVisible();
+
+    const controller = new AbortController();
+    const prevTracker = state.activeControllers[dl.id];
+    const chunks = (isResume && prevTracker && Array.isArray(prevTracker.chunks)) ? prevTracker.chunks : [];
+    const offset = isResume ? dl.receivedBytes : 0;
+    state.activeControllers[dl.id] = { controller: controller, chunks: chunks, acceptRanges: false };
+
+    try {
+      const headers = {};
+      if (isResume && offset > 0) {
+        headers['Range'] = 'bytes=' + offset + '-';
+      }
+
+      const response = await fetch(dl.url, { headers: headers, signal: controller.signal });
+      if (!response.ok && response.status !== 206) {
+        throw new Error('HTTP ' + response.status + ' ' + response.statusText);
+      }
+
+      const acceptRanges = (response.headers.get('accept-ranges') || '').toLowerCase().includes('bytes');
+      state.activeControllers[dl.id].acceptRanges = acceptRanges;
+
+      // If resume was requested but server returned full 200 instead of 206, restart chunks cleanly
+      if (isResume && response.status === 200) {
+        chunks.length = 0;
+        dl.receivedBytes = 0;
+      }
+
+      const respType = (response.headers.get('content-type') || '').toLowerCase();
+      if (respType.includes('text/html')) {
+        throw new Error('URL returned an HTML web page, not a direct video/audio file.');
+      }
+      const contentLen = Number(response.headers.get('content-length') || 0);
+      if (response.status === 206 && contentLen > 0) {
+        dl.totalBytes = offset + contentLen;
+      } else if (contentLen > 0) {
+        dl.totalBytes = contentLen;
+      }
+
+      if (!response.body || typeof response.body.getReader !== 'function') {
+        const blob = await response.blob();
+        dl.receivedBytes = blob.size;
+        dl.totalBytes = blob.size;
+        dl.progress = 100;
+        await finalizeDownloadedBlob(dl, blob);
+        return;
+      }
+
+      const reader = response.body.getReader();
+      let lastTick = performance.now();
+      let bytesSinceTick = 0;
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        chunks.push(value);
+        dl.receivedBytes += value.byteLength;
+        bytesSinceTick += value.byteLength;
+
+        const now = performance.now();
+        if (now - lastTick >= 280) {
+          const dt = (now - lastTick) / 1000;
+          dl.speedBps = Math.round(bytesSinceTick / dt);
+          if (dl.totalBytes > 0) {
+            dl.progress = Math.min(99, Math.round((dl.receivedBytes / dl.totalBytes) * 100));
+            dl.etaSec = dl.speedBps > 0 ? Math.ceil((dl.totalBytes - dl.receivedBytes) / dl.speedBps) : null;
+          }
+          lastTick = now;
+          bytesSinceTick = 0;
+          renderDownloadsIfVisible();
+        }
+      }
+
+      const finalBlob = new Blob(chunks, { type: dl.mime || 'application/octet-stream' });
+      dl.totalBytes = finalBlob.size;
+      dl.receivedBytes = finalBlob.size;
+      dl.progress = 100;
+      dl.speedBps = 0;
+      dl.etaSec = 0;
+      await finalizeDownloadedBlob(dl, finalBlob);
+    } catch (err) {
+      if (err && err.name === 'AbortError') {
+        // User paused or cancelled
+        dl.speedBps = 0;
+        dl.etaSec = null;
+        persistState();
+        updateAllBadges();
+        renderDownloadsIfVisible();
+        processDownloadQueue();
+        return;
+      }
+
+      // Do NOT redirect away or fake COMPLETED when CORS/content:// blocks fetch()
+      if (dl.url.startsWith('https://') && !isResume) {
+        dl.status = 'failed';
+        dl.speedBps = 0;
+        dl.etaSec = null;
+        dl.error = 'Browser CORS / content:// origin blocked direct stream download. Use "Open Link" to download via Chrome, or use the Offline Test Video / Android WebView APK.';
+        delete state.activeControllers[dl.id];
+        persistState();
+        updateAllBadges();
+        renderDownloadsIfVisible();
+        sendNotification('Download Blocked by CORS', dl.title);
+        processDownloadQueue();
+        return;
+      }
+
+      dl.status = 'failed';
+      dl.speedBps = 0;
+      dl.etaSec = null;
+      dl.error = (err && err.message) ? err.message : 'Network or CORS error';
+      persistState();
+      updateAllBadges();
+      renderDownloadsIfVisible();
+      sendNotification('Download Failed', dl.title + ' (' + dl.error + ')');
+      processDownloadQueue();
+    }
+  }
+
+  async function finalizeDownloadedBlob(dl, blob) {
+    let savedLocation = 'Browser Downloads';
+    let savedViaFS = false;
+
+    if (state.dirHandle && typeof state.dirHandle.getFileHandle === 'function') {
+      try {
+        const fileHandle = await state.dirHandle.getFileHandle(dl.title, { create: true });
+        const writable = await fileHandle.createWritable();
+        await writable.write(blob);
+        await writable.close();
+        savedLocation = 'Folder: ' + state.dirName;
+        savedViaFS = true;
+      } catch (e) {
+        showToast('Folder write permission expired; falling back to Browser Downloads.', 'warning');
+      }
+    }
+
+    const objUrl = URL.createObjectURL(blob);
+    state.runtimeBlobUrls[dl.id] = objUrl;
+
+    if (!savedViaFS) {
+      const a = document.createElement('a');
+      a.href = objUrl;
+      a.download = dl.title;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    dl.status = 'completed';
+    dl.location = savedLocation;
+    dl.progress = 100;
+    delete state.activeControllers[dl.id];
+
+    // Add to Media Library
+    const ext = getExtFromUrl(dl.title, dl.mime);
+    const libItem = {
+      id: dl.id,
+      title: dl.title,
+      category: isAudioFormat(ext, dl.mime) ? 'dl-audio' : 'dl-video',
+      format: ext.toUpperCase(),
+      size: blob.size,
+      date: Date.now(),
+      sourceUrl: dl.url,
+      thumb: dl.thumb || '',
+      mime: dl.mime
+    };
+    state.library = state.library.filter(m => m.id !== libItem.id);
+    state.library.unshift(libItem);
+
+    persistState();
+    updateAllBadges();
+    renderDownloadsIfVisible();
+    if (state.view === 'dashboard') renderDashboard();
+    if (state.view === 'library') renderLibrary();
+    sendNotification('Download Complete', dl.title + ' (' + formatBytes(blob.size) + ')');
+    processDownloadQueue();
+  }
+
+  function triggerBrowserFallbackDownload(dl) {
+    const a = document.createElement('a');
+    a.href = dl.url;
+    a.download = dl.title;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+
+    dl.status = 'completed';
+    dl.progress = 100;
+    dl.speedBps = 0;
+    dl.location = 'Browser Native Download (CORS Bypass Handoff)';
+    dl.error = '';
+    delete state.activeControllers[dl.id];
+    persistState();
+    updateAllBadges();
+    renderDownloadsIfVisible();
+    showToast('Server restricted direct stream read; handed off to browser native download.', 'info');
+    processDownloadQueue();
+  }
+
+  function pauseDownload(dlId) {
+    const dl = state.downloads.find(d => d.id === dlId);
+    if (!dl || dl.status !== 'active') return;
+    dl.status = 'paused';
+    const tracker = state.activeControllers[dlId];
+    if (tracker && tracker.controller) tracker.controller.abort();
+    persistState();
+    updateAllBadges();
+    renderDownloadsIfVisible();
+    processDownloadQueue();
+  }
+
+  function resumeDownload(dlId) {
+    const dl = state.downloads.find(d => d.id === dlId);
+    if (!dl) return;
+    runDownloadStream(dl, true);
+  }
+
+  function cancelDownload(dlId) {
+    const dl = state.downloads.find(d => d.id === dlId);
+    if (!dl) return;
+    const tracker = state.activeControllers[dlId];
+    if (tracker && tracker.controller) tracker.controller.abort();
+    delete state.activeControllers[dlId];
+    dl.status = 'failed';
+    dl.error = 'Cancelled by user';
+    dl.speedBps = 0;
+    dl.etaSec = null;
+    persistState();
+    updateAllBadges();
+    renderDownloadsIfVisible();
+    processDownloadQueue();
+  }
+
+  function deleteDownloadItem(dlId) {
+    const tracker = state.activeControllers[dlId];
+    if (tracker && tracker.controller) tracker.controller.abort();
+    delete state.activeControllers[dlId];
+    state.downloads = state.downloads.filter(d => d.id !== dlId);
+    persistState();
+    updateAllBadges();
+    renderDownloadsIfVisible();
+    if (state.view === 'dashboard') renderDashboard();
+  }
+
+  function renderDownloadsIfVisible() {
+    if (state.view === 'downloads') renderDownloads();
+  }
+
+  function renderDownloads() {
+    const all = state.downloads;
+    const counts = {
+      all: all.length,
+      active: all.filter(d => d.status === 'active' || d.status === 'queued').length,
+      completed: all.filter(d => d.status === 'completed').length,
+      paused: all.filter(d => d.status === 'paused').length,
+      failed: all.filter(d => d.status === 'failed').length
+    };
+    document.getElementById('cntDlAll').textContent = counts.all;
+    document.getElementById('cntDlActive').textContent = counts.active;
+    document.getElementById('cntDlCompleted').textContent = counts.completed;
+    document.getElementById('cntDlPaused').textContent = counts.paused;
+    document.getElementById('cntDlFailed').textContent = counts.failed;
+    document.getElementById('dlQueueInfo').textContent = 'Limit: ' + state.settings.maxConcurrent + ' simultaneous';
+
+    const filtered = all.filter(d => {
+      if (state.dlFilter === 'all') return true;
+      if (state.dlFilter === 'active') return d.status === 'active' || d.status === 'queued';
+      return d.status === state.dlFilter;
+    });
+
+    const container = document.getElementById('downloadListContainer');
+    if (!filtered.length) {
+      container.innerHTML = '<div class="empty-state">No downloads in this category yet. Play a video in Smart Browser or paste an authorized media URL above.</div>';
+      return;
+    }
+
+    container.innerHTML = filtered.map(d => {
+      const speedTxt = d.status === 'active' ? (formatBytes(d.speedBps) + '/s') : '';
+      const etaTxt = d.status === 'active' && d.etaSec ? ('ETA ' + formatTime(d.etaSec)) : '';
+      const sizeTxt = d.totalBytes > 0
+        ? (formatBytes(d.receivedBytes) + ' / ' + formatBytes(d.totalBytes))
+        : (d.receivedBytes > 0 ? formatBytes(d.receivedBytes) : 'Size unknown');
+
+      let actions = '';
+      if (d.status === 'active') {
+        actions += '<button type="button" class="btn btn-secondary btn-sm" data-dl-act="pause" data-id="' + escapeHtml(d.id) + '">Pause</button>';
+        actions += '<button type="button" class="btn btn-danger btn-sm" data-dl-act="cancel" data-id="' + escapeHtml(d.id) + '">Cancel</button>';
+      } else if (d.status === 'paused') {
+        actions += '<button type="button" class="btn btn-cyan btn-sm" data-dl-act="resume" data-id="' + escapeHtml(d.id) + '">Resume</button>';
+        actions += '<button type="button" class="btn btn-danger btn-sm" data-dl-act="delete" data-id="' + escapeHtml(d.id) + '">Delete</button>';
+      } else if (d.status === 'failed') {
+        actions += '<button type="button" class="btn btn-primary btn-sm" data-dl-act="retry" data-id="' + escapeHtml(d.id) + '">Retry</button>';
+        if (d.url && d.url.startsWith('http')) {
+          actions += '<button type="button" class="btn btn-secondary btn-sm" data-dl-act="openlink" data-id="' + escapeHtml(d.id) + '">Open Link</button>';
+        }
+        actions += '<button type="button" class="btn btn-danger btn-sm" data-dl-act="delete" data-id="' + escapeHtml(d.id) + '">Delete</button>';
+      } else if (d.status === 'completed') {
+        actions += '<button type="button" class="btn btn-cyan btn-sm" data-dl-act="play" data-id="' + escapeHtml(d.id) + '">Play</button>';
+        actions += '<button type="button" class="btn btn-danger btn-sm" data-dl-act="delete" data-id="' + escapeHtml(d.id) + '">Delete</button>';
+      } else {
+        actions += '<button type="button" class="btn btn-danger btn-sm" data-dl-act="cancel" data-id="' + escapeHtml(d.id) + '">Cancel</button>';
+      }
+
+      return '<div class="dl-item">' +
+        '<div class="dl-top">' +
+          '<div style="min-width:0;flex:1;">' +
+            '<div class="dl-title">' + escapeHtml(d.title) + '</div>' +
+            '<div class="dl-meta" style="margin-top:4px;">' +
+              '<span class="status-chip status-' + escapeHtml(d.status) + '">' + escapeHtml(d.status) + '</span>' +
+              '<span>' + escapeHtml(d.format) + ' • ' + escapeHtml(d.quality) + '</span>' +
+              '<span>' + escapeHtml(sizeTxt) + '</span>' +
+              (speedTxt ? '<span style="color:var(--cyan-bright);font-weight:700;">' + escapeHtml(speedTxt) + '</span>' : '') +
+              (etaTxt ? '<span>' + escapeHtml(etaTxt) + '</span>' : '') +
+              '<span>' + escapeHtml(d.location) + '</span>' +
+              '<span>' + escapeHtml(formatDate(d.date)) + '</span>' +
+            '</div>' +
+            (d.error ? '<div style="font-size:11.5px;color:#f87171;margin-top:4px;">' + escapeHtml(d.error) + '</div>' : '') +
+          '</div>' +
+          '<div style="display:flex;gap:6px;flex-wrap:wrap;">' + actions + '</div>' +
+        '</div>' +
+        '<div class="progress-track"><div class="progress-fill" style="width:' + Number(d.progress || 0) + '%;"></div></div>' +
+      '</div>';
+    }).join('');
+
+    container.querySelectorAll('[data-dl-act]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.id;
+        const act = btn.dataset.dlAct;
+        if (act === 'pause') pauseDownload(id);
+        else if (act === 'resume') resumeDownload(id);
+        else if (act === 'retry') {
+          const item = state.downloads.find(x => x.id === id);
+          if (item) { item.receivedBytes = 0; item.progress = 0; runDownloadStream(item, false); }
+        }
+        else if (act === 'cancel') cancelDownload(id);
+        else if (act === 'openlink') {
+          const item = state.downloads.find(x => x.id === id);
+          if (item && item.url) window.open(item.url, '_blank', 'noopener,noreferrer');
+        }
+        else if (act === 'delete') deleteDownloadItem(id);
+        else if (act === 'play') {
+          const item = state.downloads.find(x => x.id === id);
+          if (item) {
+            const src = state.runtimeBlobUrls[item.id] || item.url;
+            loadMediaIntoPlayer({ id: item.id, title: item.title, url: src });
+            switchView('player');
+          }
+        }
+      });
+    });
+  }
+
+  /* ======================== PRO VIDEO PLAYER ======================== */
+  const videoEl = document.getElementById('proVideo');
+
+  function loadMediaIntoPlayer(media) {
+    if (!media || !media.url) return;
+    state.currentPlayerMediaId = media.id || media.url;
+    state.currentPlayerVariants = media.variants || [{ label: 'Original', url: media.url }];
+    state.playerRotation = 0;
+    videoEl.style.transform = 'rotate(0deg)';
+    videoEl.src = media.url;
+
+    const qSel = document.getElementById('playerQualitySelect');
+    qSel.innerHTML = state.currentPlayerVariants.map((v, i) =>
+      '<option value="' + i + '">' + escapeHtml(v.label) + '</option>'
+    ).join('');
+
+    document.getElementById('playerNowPlaying').textContent = 'Playing: ' + (media.title || 'Video');
+
+    const savedPos = state.playbackPositions[state.currentPlayerMediaId];
+    videoEl.onloadedmetadata = () => {
+      document.getElementById('playerDuration').textContent = formatTime(videoEl.duration);
+      if (savedPos && savedPos > 2 && savedPos < videoEl.duration - 2) {
+        videoEl.currentTime = savedPos;
+        document.getElementById('playerResumeStatus').textContent = 'Resumed at ' + formatTime(savedPos);
+        showToast('Resumed playback from ' + formatTime(savedPos), 'info');
+      } else {
+        document.getElementById('playerResumeStatus').textContent = 'Resume Playback: Auto-saved';
+      }
+      if (videoEl.videoWidth && qSel.options[0] && qSel.options[0].text === 'Original') {
+        qSel.options[0].text = 'Original (' + videoEl.videoWidth + '×' + videoEl.videoHeight + ')';
+      }
+      videoEl.play().catch(() => {});
+    };
+  }
+
+  function convertSrtToVtt(srtText) {
+    return 'WEBVTT\n\n' + srtText
+      .replace(/\r+/g, '')
+      .replace(/(\d{2}:\d{2}:\d{2}),(\d{3})/g, '$1.$2');
+  }
+
+  function initPlayerControls() {
+    const playBtn = document.getElementById('btnPlayerPlay');
+    const seek = document.getElementById('playerSeek');
+    const vol = document.getElementById('playerVolume');
+    const muteBtn = document.getElementById('btnPlayerMute');
+
+    playBtn.addEventListener('click', () => {
+      if (!videoEl.src) { showToast('Load a video from Library, Browser, or Local Files first.', 'info'); return; }
+      if (videoEl.paused) videoEl.play().catch(() => {});
+      else videoEl.pause();
+    });
+
+    videoEl.addEventListener('play', () => { playBtn.textContent = 'Pause'; });
+    videoEl.addEventListener('pause', () => { playBtn.textContent = 'Play'; });
+    videoEl.addEventListener('timeupdate', () => {
+      if (!videoEl.duration) return;
+      seek.value = String((videoEl.currentTime / videoEl.duration) * 100);
+      document.getElementById('playerCurrentTime').textContent = formatTime(videoEl.currentTime);
+      if (state.currentPlayerMediaId && Math.floor(videoEl.currentTime) % 3 === 0) {
+        state.playbackPositions[state.currentPlayerMediaId] = Math.floor(videoEl.currentTime);
+        persistState();
+      }
+    });
+
+    seek.addEventListener('input', () => {
+      if (videoEl.duration) videoEl.currentTime = (Number(seek.value) / 100) * videoEl.duration;
+    });
+
+    document.getElementById('btnPlayerBack10').addEventListener('click', () => {
+      videoEl.currentTime = Math.max(0, (videoEl.currentTime || 0) - 10);
+    });
+    document.getElementById('btnPlayerFwd10').addEventListener('click', () => {
+      videoEl.currentTime = Math.min(videoEl.duration || 0, (videoEl.currentTime || 0) + 10);
+    });
+
+    vol.addEventListener('input', () => {
+      videoEl.volume = Number(vol.value);
+      videoEl.muted = videoEl.volume === 0;
+      muteBtn.textContent = videoEl.muted ? 'Unmute' : 'Mute';
+    });
+
+    muteBtn.addEventListener('click', () => {
+      videoEl.muted = !videoEl.muted;
+      muteBtn.textContent = videoEl.muted ? 'Unmute' : 'Mute';
+    });
+
+    document.getElementById('playerSpeedSelect').addEventListener('change', (e) => {
+      videoEl.playbackRate = Number(e.target.value);
+    });
+
+    document.getElementById('playerQualitySelect').addEventListener('change', (e) => {
+      const idx = Number(e.target.value);
+      const variant = state.currentPlayerVariants[idx];
+      if (variant && variant.url && variant.url !== videoEl.src) {
+        const t = videoEl.currentTime;
+        const wasPaused = videoEl.paused;
+        videoEl.src = variant.url;
+        videoEl.currentTime = t;
+        if (!wasPaused) videoEl.play().catch(() => {});
+      }
+    });
+
+    document.getElementById('btnPlayerRotate').addEventListener('click', async () => {
+      state.playerRotation = (state.playerRotation + 90) % 360;
+      videoEl.style.transform = 'rotate(' + state.playerRotation + 'deg)';
+      if (screen.orientation && typeof screen.orientation.lock === 'function') {
+        try {
+          await screen.orientation.lock(state.playerRotation % 180 === 90 ? 'landscape' : 'portrait');
+        } catch (e) {}
+      }
+    });
+
+    document.getElementById('btnPlayerPip').addEventListener('click', async () => {
+      if (!document.pictureInPictureEnabled || typeof videoEl.requestPictureInPicture !== 'function') {
+        showToast('Picture-in-Picture is not supported in this browser.', 'warning');
+        return;
+      }
+      try {
+        if (document.pictureInPictureElement) await document.exitPictureInPicture();
+        else await videoEl.requestPictureInPicture();
+      } catch (e) {
+        showToast('Play a video first to enter Picture-in-Picture.', 'warning');
+      }
+    });
+
+    document.getElementById('btnPlayerFull').addEventListener('click', () => {
+      const stage = document.getElementById('playerStage');
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      else if (stage.requestFullscreen) stage.requestFullscreen().catch(() => {});
+    });
+
+    document.getElementById('playerLocalFileInput').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const objUrl = URL.createObjectURL(file);
+      const id = uid('local');
+      state.runtimeBlobUrls[id] = objUrl;
+      addLocalFileToLibrary(file, id, objUrl);
+      loadMediaIntoPlayer({ id: id, title: file.name, url: objUrl });
+      e.target.value = '';
+    });
+
+    document.getElementById('playerSubtitleInput').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        let text = String(reader.result || '');
+        if (file.name.toLowerCase().endsWith('.srt')) text = convertSrtToVtt(text);
+        const vttBlob = new Blob([text], { type: 'text/vtt' });
+        const vttUrl = URL.createObjectURL(vttBlob);
+        videoEl.querySelectorAll('track').forEach(t => t.remove());
+        const track = document.createElement('track');
+        track.kind = 'subtitles';
+        track.label = file.name;
+        track.srclang = 'en';
+        track.src = vttUrl;
+        track.default = true;
+        videoEl.appendChild(track);
+        if (videoEl.textTracks && videoEl.textTracks[0]) videoEl.textTracks[0].mode = 'showing';
+        showToast('Subtitles loaded: ' + file.name, 'success');
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    // Keyboard shortcuts when Player view is active
+    document.addEventListener('keydown', (e) => {
+      if (state.view !== 'player') return;
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes((document.activeElement && document.activeElement.tagName) || '')) return;
+      if (e.code === 'Space') { e.preventDefault(); playBtn.click(); }
+      else if (e.code === 'ArrowLeft') { e.preventDefault(); videoEl.currentTime = Math.max(0, videoEl.currentTime - 5); }
+      else if (e.code === 'ArrowRight') { e.preventDefault(); videoEl.currentTime = Math.min(videoEl.duration || 0, videoEl.currentTime + 5); }
+      else if (e.code === 'ArrowUp') { e.preventDefault(); videoEl.volume = Math.min(1, videoEl.volume + 0.1); vol.value = String(videoEl.volume); }
+      else if (e.code === 'ArrowDown') { e.preventDefault(); videoEl.volume = Math.max(0, videoEl.volume - 0.1); vol.value = String(videoEl.volume); }
+      else if (e.key === 'm' || e.key === 'M') muteBtn.click();
+      else if (e.key === 'f' || e.key === 'F') document.getElementById('btnPlayerFull').click();
+      else if (e.key === 'p' || e.key === 'P') document.getElementById('btnPlayerPip').click();
+    });
+  }
+
+  /* ======================== MEDIA LIBRARY ======================== */
+  function addLocalFileToLibrary(file, id, objUrl) {
+    const ext = getExtFromUrl(file.name, file.type);
+    const isAud = isAudioFormat(ext, file.type);
+    const entry = {
+      id: id,
+      title: file.name,
+      category: isAud ? 'local-audio' : 'local-video',
+      format: ext.toUpperCase(),
+      size: file.size || 0,
+      date: file.lastModified || Date.now(),
+      sourceUrl: '',
+      thumb: '',
+      mime: file.type || (isAud ? 'audio/mpeg' : 'video/mp4')
+    };
+    state.library.unshift(entry);
+    persistState();
+    updateAllBadges();
+
+    if (!isAud) {
+      const tempV = document.createElement('video');
+      tempV.muted = true;
+      tempV.src = objUrl;
+      tempV.currentTime = 0.5;
+      tempV.onloadeddata = () => {
+        const th = captureVideoThumbnail(tempV);
+        if (th) {
+          entry.thumb = th;
+          persistState();
+          if (state.view === 'library') renderLibrary();
+        }
+      };
+    }
+    if (state.view === 'library') renderLibrary();
+  }
+
+  async function scanSelectedFolderForLibrary() {
+    if (!state.dirHandle) {
+      showToast('Select a download folder first to scan local files.', 'warning');
+      await pickDownloadFolder();
+      if (!state.dirHandle) return;
+    }
+    try {
+      let added = 0;
+      for await (const [, handle] of state.dirHandle.entries()) {
+        if (handle.kind === 'file' && isMediaUrl(handle.name)) {
+          const file = await handle.getFile();
+          const exists = state.library.some(m => m.title === file.name && m.size === file.size);
+          if (!exists) {
+            const id = uid('fs');
+            const objUrl = URL.createObjectURL(file);
+            state.runtimeBlobUrls[id] = objUrl;
+            addLocalFileToLibrary(file, id, objUrl);
+            added++;
+          }
+        }
+      }
+      showToast(added ? ('Imported ' + added + ' media file(s) from ' + state.dirName) : 'No new media files found in folder.', 'info');
+    } catch (e) {
+      showToast('Could not read folder: ' + e.message, 'error');
+    }
+  }
+
+  function renderLibrary() {
+    const grid = document.getElementById('mediaLibraryGrid');
+    const q = state.libSearch.trim().toLowerCase();
+    let list = state.library.filter(m => {
+      if (state.libCategory !== 'all' && m.category !== state.libCategory) return false;
+      if (q && !m.title.toLowerCase().includes(q) && !m.format.toLowerCase().includes(q)) return false;
+      return true;
+    });
+
+    list.sort((a, b) => {
+      if (state.libSort === 'date-asc') return (a.date || 0) - (b.date || 0);
+      if (state.libSort === 'size-desc') return (b.size || 0) - (a.size || 0);
+      if (state.libSort === 'size-asc') return (a.size || 0) - (b.size || 0);
+      return (b.date || 0) - (a.date || 0);
+    });
+
+    if (!list.length) {
+      grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;">No media files match this filter. Download a video or click "+ Add Local Media" to import device files.</div>';
+      return;
+    }
+
+    grid.innerHTML = list.map(m =>
+      '<div class="media-card">' +
+        '<div class="media-thumb">' +
+          (m.thumb ? '<img src="' + m.thumb + '" alt="' + escapeHtml(m.title) + '">' : '<div style="font-size:22px;font-weight:800;color:var(--cyan-bright);">' + escapeHtml(m.format) + '</div>') +
+          '<span class="media-type-badge">' + escapeHtml(m.category.replace('-', ' ')) + '</span>' +
+        '</div>' +
+        '<div class="media-body">' +
+          '<div class="media-name" title="' + escapeHtml(m.title) + '">' + escapeHtml(m.title) + '</div>' +
+          '<div style="font-size:11.5px;color:var(--text-secondary);">' + escapeHtml(formatBytes(m.size)) + ' • ' + escapeHtml(formatDate(m.date)) + '</div>' +
+          '<div class="media-actions">' +
+            '<button type="button" class="btn btn-cyan btn-sm" data-lib-act="play" data-id="' + escapeHtml(m.id) + '">Play</button>' +
+            '<button type="button" class="btn btn-secondary btn-sm" data-lib-act="rename" data-id="' + escapeHtml(m.id) + '">Rename</button>' +
+            '<button type="button" class="btn btn-secondary btn-sm" data-lib-act="share" data-id="' + escapeHtml(m.id) + '">Share</button>' +
+            '<button type="button" class="btn btn-danger btn-sm" data-lib-act="delete" data-id="' + escapeHtml(m.id) + '">Delete</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>'
+    ).join('');
+
+    grid.querySelectorAll('[data-lib-act]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const m = state.library.find(x => x.id === btn.dataset.id);
+        if (!m) return;
+        const act = btn.dataset.libAct;
+        if (act === 'play') {
+          const src = state.runtimeBlobUrls[m.id] || m.sourceUrl;
+          if (!src) {
+            showToast('Local file handle expired after reload. Re-import the local file to play.', 'warning');
+            return;
+          }
+          loadMediaIntoPlayer({ id: m.id, title: m.title, url: src });
+          switchView('player');
+        } else if (act === 'rename') {
+          openRenameModal(m);
+        } else if (act === 'share') {
+          shareMediaItem(m);
+        } else if (act === 'delete') {
+          if (state.runtimeBlobUrls[m.id]) {
+            URL.revokeObjectURL(state.runtimeBlobUrls[m.id]);
+            delete state.runtimeBlobUrls[m.id];
+          }
+          state.library = state.library.filter(x => x.id !== m.id);
+          persistState();
+          updateAllBadges();
+          renderLibrary();
+          showToast('Removed from Media Library.', 'info');
+        }
+      });
+    });
+  }
+
+  function openRenameModal(mediaItem) {
+    openGenericModal('Rename Media Item',
+      '<form id="renameForm" style="display:flex;flex-direction:column;gap:12px;">' +
+        '<input type="text" class="input-control" id="renameInput" value="' + escapeHtml(mediaItem.title) + '" required>' +
+        '<div style="display:flex;justify-content:flex-end;gap:8px;">' +
+          '<button type="button" class="btn btn-secondary" id="btnCancelRename">Cancel</button>' +
+          '<button type="submit" class="btn btn-primary">Save Name</button>' +
+        '</div>' +
+      '</form>'
+    );
+    document.getElementById('btnCancelRename').addEventListener('click', () => closeModal('genericModal'));
+    document.getElementById('renameForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = sanitizeFilename(document.getElementById('renameInput').value);
+      mediaItem.title = val;
+      persistState();
+      renderLibrary();
+      closeModal('genericModal');
+      showToast('Renamed to ' + val, 'success');
+    });
+  }
+
+  async function shareMediaItem(m) {
+    const shareText = m.title + (m.sourceUrl ? ' — ' + m.sourceUrl : ' (' + formatBytes(m.size) + ')');
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: m.title, text: shareText, url: m.sourceUrl || undefined });
+        return;
+      } catch (e) {}
+    }
+    copyTextFallback(shareText);
+    showToast('Media details copied to clipboard.', 'success');
+  }
+
+  function copyTextFallback(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).catch(() => legacyCopy(text));
+    } else {
+      legacyCopy(text);
+    }
+  }
+  function legacyCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    ta.remove();
+  }
+
+  /* ======================== ERP DASHBOARD ======================== */
+  function renderDashboard() {
+    const total = state.downloads.length;
+    const completed = state.downloads.filter(d => d.status === 'completed').length;
+    const active = state.downloads.filter(d => d.status === 'active').length;
+    const pausedOrQueued = state.downloads.filter(d => d.status === 'paused' || d.status === 'queued').length;
+    const failed = state.downloads.filter(d => d.status === 'failed').length;
+    const totalBytes = state.downloads.reduce((acc, d) => acc + (d.receivedBytes || d.totalBytes || 0), 0);
+
+    document.getElementById('kpiTotal').textContent = String(total);
+    document.getElementById('kpiCompleted').textContent = String(completed);
+    document.getElementById('kpiActive').textContent = String(active);
+    document.getElementById('kpiActiveSub').textContent = pausedOrQueued + ' paused / queued';
+    document.getElementById('kpiFailed').textContent = String(failed);
+    document.getElementById('kpiSize').textContent = formatBytes(totalBytes);
+
+    // Recent Downloads
+    const recentDlEl = document.getElementById('dashRecentDownloads');
+    const recDls = state.downloads.slice(0, 5);
+    if (!recDls.length) {
+      recentDlEl.innerHTML = '<div class="empty-state" style="padding:18px;">No downloads recorded yet.</div>';
+    } else {
+      recentDlEl.innerHTML = recDls.map(d =>
+        '<div class="dl-item" style="padding:10px 12px;">' +
+          '<div class="dl-top">' +
+            '<div style="min-width:0;flex:1;">' +
+              '<div class="dl-title" style="font-size:13px;">' + escapeHtml(d.title) + '</div>' +
+              '<div class="dl-meta"><span>' + escapeHtml(d.format) + '</span><span>' + escapeHtml(formatBytes(d.totalBytes || d.receivedBytes)) + '</span><span>' + escapeHtml(formatDate(d.date)) + '</span></div>' +
+            '</div>' +
+            '<span class="status-chip status-' + escapeHtml(d.status) + '">' + escapeHtml(d.status) + '</span>' +
+          '</div>' +
+        '</div>'
+      ).join('');
+    }
+
+    // Recent Browser Activity
+    const histEl = document.getElementById('dashRecentHistory');
+    const recHist = state.history.slice(0, 6);
+    if (!recHist.length) {
+      histEl.innerHTML = '<div class="empty-state" style="padding:18px;">No browser activity yet.</div>';
+    } else {
+      histEl.innerHTML = recHist.map(h =>
+        '<button type="button" class="dl-item" data-hist-open="' + escapeHtml(h.url) + '" style="text-align:left;padding:9px 11px;">' +
+          '<div style="font-size:12.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + escapeHtml(h.title) + '</div>' +
+          '<div style="font-size:11px;color:var(--text-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + escapeHtml(h.url) + '</div>' +
+        '</button>'
+      ).join('');
+      histEl.querySelectorAll('[data-hist-open]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          switchView('browser');
+          navigateCurrentTab(btn.dataset.histOpen);
+        });
+      });
+    }
+
+    renderQuickAccess();
+    drawDashboardChart();
+  }
+
+  function drawDashboardChart() {
+    const canvas = document.getElementById('dashChart');
+    if (!canvas) return;
+    const rect = canvas.parentElement.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    const w = Math.max(260, Math.floor(rect.width));
+    const h = 210;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    const ctx = canvas.getContext('2d');
+    ctx.scale(dpr, dpr);
+    ctx.clearRect(0, 0, w, h);
+
+    const data = [
+      { label: 'Completed', val: state.downloads.filter(d => d.status === 'completed').length, color: '#10b981' },
+      { label: 'Active', val: state.downloads.filter(d => d.status === 'active' || d.status === 'queued').length, color: '#06b6d4' },
+      { label: 'Paused', val: state.downloads.filter(d => d.status === 'paused').length, color: '#f59e0b' },
+      { label: 'Failed', val: state.downloads.filter(d => d.status === 'failed').length, color: '#ef4444' },
+      { label: 'Library', val: state.library.length, color: '#8b5cf6' }
+    ];
+
+    const maxVal = Math.max(4, ...data.map(d => d.val));
+    const padL = 36, padR = 16, padT = 20, padB = 34;
+    const chartW = w - padL - padR;
+    const chartH = h - padT - padB;
+    const isLight = !state.settings.darkTheme;
+
+    // Grid lines
+    ctx.strokeStyle = isLight ? 'rgba(15,23,42,0.1)' : 'rgba(148,163,184,0.14)';
+    ctx.fillStyle = isLight ? '#475569' : '#94a3b8';
+    ctx.font = '11px Inter, sans-serif';
+    for (let i = 0; i <= 4; i++) {
+      const y = padT + (chartH / 4) * i;
+      ctx.beginPath();
+      ctx.moveTo(padL, y);
+      ctx.lineTo(w - padR, y);
+      ctx.stroke();
+      const tick = Math.round(maxVal - (maxVal / 4) * i);
+      ctx.fillText(String(tick), 8, y + 4);
+    }
+
+    const barSpace = chartW / data.length;
+    const barW = Math.min(48, barSpace * 0.56);
+    data.forEach((d, idx) => {
+      const x = padL + idx * barSpace + (barSpace - barW) / 2;
+      const barH = (d.val / maxVal) * chartH;
+      const y = padT + chartH - barH;
+
+      ctx.fillStyle = d.color;
+      ctx.beginPath();
+      ctx.roundRect(x, Math.max(padT, y), barW, Math.max(barH, 3), [6, 6, 0, 0]);
+      ctx.fill();
+
+      ctx.fillStyle = isLight ? '#0f172a' : '#f1f5f9';
+      ctx.font = 'bold 12px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(String(d.val), x + barW / 2, Math.max(padT + 10, y - 6));
+
+      ctx.fillStyle = isLight ? '#475569' : '#94a3b8';
+      ctx.font = '11px Inter, sans-serif';
+      ctx.fillText(d.label, x + barW / 2, h - 12);
+    });
+    ctx.textAlign = 'left';
+  }
+
+  /* ======================== SETTINGS & MODALS ======================== */
+  function renderSettings() {
+    document.getElementById('setDefaultQuality').value = state.settings.defaultQuality;
+    document.getElementById('setDefaultFormat').value = state.settings.defaultFormat;
+    document.getElementById('setMaxConcurrent').value = String(state.settings.maxConcurrent);
+    document.getElementById('setAutoDownload').checked = !!state.settings.autoDownload;
+    document.getElementById('setNotifications').checked = !!state.settings.notifications;
+    document.getElementById('setDarkTheme').checked = !!state.settings.darkTheme;
+    document.getElementById('setSaveHistory').checked = !!state.settings.saveHistory;
+    document.getElementById('setSecurityWarn').checked = !!state.settings.securityWarn;
+    document.getElementById('settingsHistoryCount').textContent = state.history.length + ' history records';
+    updateFolderLabels();
+    detectEnvironment();
+  }
+
+  function updateAllBadges() {
+    const activeCnt = state.downloads.filter(d => d.status === 'active' || d.status === 'queued').length;
+    document.getElementById('badgeActiveDl').textContent = String(activeCnt);
+    document.getElementById('badgeLibrary').textContent = String(state.library.length);
+    updateDetectionBadges();
+  }
+
+  function openModal(id) {
+    const el = document.getElementById(id);
+    if (el) el.classList.add('open');
+  }
+  function closeModal(id) {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove('open');
+  }
+  function openGenericModal(title, bodyHtml) {
+    document.getElementById('genericModalTitle').textContent = title;
+    document.getElementById('genericModalBody').innerHTML = bodyHtml;
+    openModal('genericModal');
+  }
+
+  function openHistoryModal() {
+    const rows = state.history.length
+      ? state.history.map(h =>
+          '<div class="dl-item" style="padding:9px 11px;flex-direction:row;align-items:center;justify-content:space-between;">' +
+            '<div style="min-width:0;flex:1;">' +
+              '<div style="font-size:12.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + escapeHtml(h.title) + '</div>' +
+              '<div style="font-size:11px;color:var(--text-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + escapeHtml(h.url) + ' • ' + escapeHtml(formatDate(h.date)) + '</div>' +
+            '</div>' +
+            '<div style="display:flex;gap:6px;">' +
+              '<button type="button" class="btn btn-cyan btn-sm" data-h-open="' + escapeHtml(h.url) + '">Open</button>' +
+              '<button type="button" class="btn btn-danger btn-sm" data-h-del="' + escapeHtml(h.id) + '">✕</button>' +
+            '</div>' +
+          '</div>'
+        ).join('')
+      : '<div class="empty-state">No browser history recorded yet.</div>';
+
+    openGenericModal('Browser History',
+      '<div style="display:flex;justify-content:flex-end;margin-bottom:10px;"><button type="button" class="btn btn-danger btn-sm" id="btnModalClearAllHistory">Clear All History</button></div>' +
+      '<div class="dl-list" style="max-height:360px;overflow-y:auto;">' + rows + '</div>'
+    );
+
+    document.getElementById('btnModalClearAllHistory').addEventListener('click', () => {
+      state.history = [];
+      persistState();
+      closeModal('genericModal');
+      if (state.view === 'dashboard') renderDashboard();
+      showToast('Browser history cleared.', 'info');
+    });
+    document.querySelectorAll('[data-h-open]').forEach(b => b.addEventListener('click', () => {
+      closeModal('genericModal');
+      switchView('browser');
+      navigateCurrentTab(b.dataset.hOpen);
+    }));
+    document.querySelectorAll('[data-h-del]').forEach(b => b.addEventListener('click', () => {
+      state.history = state.history.filter(x => x.id !== b.dataset.hDel);
+      persistState();
+      openHistoryModal();
+    }));
+  }
+
+  function openBookmarksModal() {
+    const rows = state.bookmarks.map(b =>
+      '<div class="dl-item" style="padding:9px 11px;flex-direction:row;align-items:center;justify-content:space-between;">' +
+        '<div style="min-width:0;flex:1;">' +
+          '<div style="font-size:12.5px;font-weight:700;">' + escapeHtml(b.title) + '</div>' +
+          '<div style="font-size:11px;color:var(--text-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + escapeHtml(b.url) + '</div>' +
+        '</div>' +
+        '<div style="display:flex;gap:6px;">' +
+          '<button type="button" class="btn btn-cyan btn-sm" data-bm-open="' + escapeHtml(b.url) + '">Open</button>' +
+          '<button type="button" class="btn btn-danger btn-sm" data-bm-del="' + escapeHtml(b.id) + '">✕</button>' +
+        '</div>' +
+      '</div>'
+    ).join('');
+
+    openGenericModal('Bookmarks Manager',
+      '<form id="addBmForm" style="display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap;">' +
+        '<input type="text" class="input-control" id="newBmTitle" placeholder="Site Name" style="flex:1;min-width:120px;" required>' +
+        '<input type="url" class="input-control" id="newBmUrl" placeholder="https://example.com" style="flex:1.5;min-width:160px;" required>' +
+        '<button type="submit" class="btn btn-primary btn-sm">Add</button>' +
+      '</form>' +
+      '<div class="dl-list" style="max-height:340px;overflow-y:auto;">' + rows + '</div>'
+    );
+
+    document.getElementById('addBmForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = document.getElementById('newBmTitle').value.trim();
+      const url = document.getElementById('newBmUrl').value.trim();
+      if (!title || !url) return;
+      state.bookmarks.push({ id: uid('bm'), title: title, url: url, color: '#6366f1', icon: title.charAt(0).toUpperCase() });
+      persistState();
+      renderQuickAccess();
+      openBookmarksModal();
+      showToast('Bookmark saved.', 'success');
+    });
+    document.querySelectorAll('[data-bm-open]').forEach(b => b.addEventListener('click', () => {
+      closeModal('genericModal');
+      switchView('browser');
+      navigateCurrentTab(b.dataset.bmOpen);
+    }));
+    document.querySelectorAll('[data-bm-del]').forEach(b => b.addEventListener('click', () => {
+      state.bookmarks = state.bookmarks.filter(x => x.id !== b.dataset.bmDel);
+      persistState();
+      renderQuickAccess();
+      openBookmarksModal();
+    }));
+  }
+
+  /* ======================== EVENT WIRING ======================== */
+  function wireAllEvents() {
+    // View navigation
+    document.querySelectorAll('[data-view]').forEach(btn => {
+      btn.addEventListener('click', () => switchView(btn.dataset.view));
+    });
+
+    // Header actions
+    document.getElementById('btnThemeToggle').addEventListener('click', () => {
+      state.settings.darkTheme = !state.settings.darkTheme;
+      persistState();
+      applyTheme();
+    });
+    document.getElementById('btnHeaderFolder').addEventListener('click', () => openModal('storageSetupModal'));
+
+    // Dashboard shortcuts
+    document.getElementById('btnDashOpenBrowser').addEventListener('click', () => switchView('browser'));
+    document.getElementById('btnDashViewAllDl').addEventListener('click', () => switchView('downloads'));
+    document.getElementById('btnDashManageBookmarks').addEventListener('click', openBookmarksModal);
+    document.getElementById('btnDashClearHistory').addEventListener('click', () => {
+      state.history = [];
+      persistState();
+      renderDashboard();
+      showToast('Browser history cleared.', 'info');
+    });
+
+    // Browser controls
+    document.getElementById('btnNavBack').addEventListener('click', () => {
+      const tab = getActiveTab();
+      if (tab.historyIdx > 0) {
+        tab.historyIdx--;
+        navigateCurrentTab(tab.history[tab.historyIdx], true);
+      }
+    });
+    document.getElementById('btnNavForward').addEventListener('click', () => {
+      const tab = getActiveTab();
+      if (tab.historyIdx < tab.history.length - 1) {
+        tab.historyIdx++;
+        navigateCurrentTab(tab.history[tab.historyIdx], true);
+      }
+    });
+    document.getElementById('btnNavRefresh').addEventListener('click', () => {
+      const tab = getActiveTab();
+      if (tab.url !== 'maha://home') {
+        const iframe = document.getElementById('browserIframe');
+        iframe.src = tab.url;
+        showToast('Refreshing page...', 'info');
+      } else {
+        scanDomMediaElements();
+        showToast('Home refreshed & media scanned.', 'info');
+      }
+    });
+    document.getElementById('btnNavHome').addEventListener('click', () => navigateCurrentTab('maha://home'));
+
+    const addrForm = document.getElementById('addressForm');
+    const addrInput = document.getElementById('addressInput');
+    addrForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('suggestionsBox').classList.remove('open');
+      navigateCurrentTab(addrInput.value);
+    });
+    addrInput.addEventListener('input', () => updateSearchSuggestions(addrInput.value));
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('#addressForm')) document.getElementById('suggestionsBox').classList.remove('open');
+    });
+
+    document.getElementById('btnToggleBookmark').addEventListener('click', () => {
+      const tab = getActiveTab();
+      if (tab.url === 'maha://home') { openBookmarksModal(); return; }
+      const idx = state.bookmarks.findIndex(b => b.url === tab.url);
+      if (idx >= 0) {
+        state.bookmarks.splice(idx, 1);
+        showToast('Removed bookmark.', 'info');
+      } else {
+        state.bookmarks.push({ id: uid('bm'), title: tab.title, url: tab.url, color: '#0891b2', icon: tab.title.charAt(0).toUpperCase() });
+        showToast('Bookmarked ' + tab.title, 'success');
+      }
+      persistState();
+      renderBrowserTabView();
+    });
+
+    document.getElementById('btnTogglePrivate').addEventListener('click', () => createNewTab(true));
+    document.getElementById('btnToggleViewport').addEventListener('click', () => {
+      state.viewportMobile = !state.viewportMobile;
+      document.getElementById('browserViewportWrap').classList.toggle('mobile-mode', state.viewportMobile);
+      document.getElementById('btnToggleViewport').classList.toggle('active', state.viewportMobile);
+      showToast(state.viewportMobile ? 'Switched to Mobile View preview.' : 'Switched to Desktop View.', 'info');
+    });
+    document.getElementById('btnBrowserFullscreen').addEventListener('click', () => {
+      const wrap = document.getElementById('browserViewportWrap');
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      else if (wrap.requestFullscreen) wrap.requestFullscreen().catch(() => showToast('Fullscreen not supported here.', 'warning'));
+    });
+    document.getElementById('btnOpenHistoryModal').addEventListener('click', openHistoryModal);
+    document.getElementById('btnOpenBookmarksModal').addEventListener('click', openBookmarksModal);
+
+    // Overlay buttons for iframe-blocked sites
+    document.getElementById('btnOverlayOpenExt').addEventListener('click', () => {
+      const tab = getActiveTab();
+      if (tab.url && tab.url !== 'maha://home') window.open(tab.url, '_blank', 'noopener,noreferrer');
+    });
+    document.getElementById('btnOverlayTryIframe').addEventListener('click', () => {
+      const tab = getActiveTab();
+      tab.forceIframe = true;
+      renderBrowserTabView();
+    });
+    document.getElementById('btnOverlayGoHome').addEventListener('click', () => navigateCurrentTab('maha://home'));
+
+    // Assist banner buttons
+    document.getElementById('btnOpenExternal').addEventListener('click', () => {
+      const tab = getActiveTab();
+      if (tab.url && tab.url !== 'maha://home') window.open(tab.url, '_blank', 'noopener,noreferrer');
+    });
+    document.getElementById('btnWebViewNavigate').addEventListener('click', () => {
+      const tab = getActiveTab();
+      if (window.MahaAndroidBridge && typeof window.MahaAndroidBridge.openUrl === 'function') {
+        window.MahaAndroidBridge.openUrl(tab.url);
+      } else {
+        showToast('Android WebView Bridge is only active inside the native APK wrapper. Opening external browser instead.', 'warning');
+        if (tab.url && tab.url !== 'maha://home') window.open(tab.url, '_blank', 'noopener,noreferrer');
+      }
+    });
+    document.getElementById('btnScanCurrentUrl').addEventListener('click', () => {
+      const tab = getActiveTab();
+      if (isMediaUrl(tab.url)) inspectMediaUrl(tab.url, tab.title);
+      else showToast('Current URL is a web page, not a direct media file. Paste an authorized media URL in Smart Media Analyzer.', 'info');
+    });
+
+    // Browser Media Lab & Direct Analyzer
+    document.getElementById('directMediaForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const url = document.getElementById('directMediaInput').value.trim();
+      if (url) inspectMediaUrl(url);
+    });
+    document.getElementById('btnGenerateLocalSample').addEventListener('click', generateOfflineTestVideo);
+    document.getElementById('btnScanDomVideos').addEventListener('click', () => {
+      const n = scanDomMediaElements();
+      showToast(n ? ('Detected ' + n + ' playable HTML5 video(s)!') : 'No active videos detected.', 'success');
+    });
+
+    // Attach live media event detection to sample videos
+    const labVideos = document.querySelectorAll('#mediaLabGrid video');
+    labVideos.forEach((v, idx) => {
+      v.addEventListener('play', () => {
+        const res = v.videoWidth ? 'Original (' + v.videoWidth + '×' + v.videoHeight + ')' : 'Original Quality';
+        const item = registerDetectedMedia({
+          title: v.dataset.title || 'Sample Video ' + (idx + 1),
+          url: v.currentSrc || v.src,
+          format: getExtFromUrl(v.currentSrc || v.src, ''),
+          thumb: captureVideoThumbnail(v),
+          qualities: [{ label: res, url: v.currentSrc || v.src, sizeBytes: 0 }],
+          sourceType: 'HTML5 Video Playback'
+        });
+        if (item) probeContentLength(item);
+      });
+    });
+    document.querySelectorAll('.btn-detect-card').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const v = labVideos[Number(btn.dataset.idx)];
+        if (!v) return;
+        const src = v.currentSrc || v.src;
+        const res = v.videoWidth ? 'Original (' + v.videoWidth + '×' + v.videoHeight + ')' : 'Original Quality';
+        const item = registerDetectedMedia({
+          title: v.dataset.title || 'HTML5 Video',
+          url: src,
+          format: getExtFromUrl(src, ''),
+          thumb: captureVideoThumbnail(v),
+          qualities: [{ label: res, url: src, sizeBytes: 0 }],
+          sourceType: 'HTML5 Video Element'
+        });
+        if (item) {
+          probeContentLength(item);
+          openSmartDownloadModal(item.id);
+        }
+      });
+    });
+
+    // Floating Download Button & Smart Download Modal
+    document.getElementById('fabDownloadBtn').addEventListener('click', () => openSmartDownloadModal());
+    document.getElementById('btnCloseDownloadModal').addEventListener('click', () => closeModal('downloadModal'));
+    document.getElementById('btnModalChangeFolder').addEventListener('click', pickDownloadFolder);
+    document.getElementById('btnModalPreviewPlayer').addEventListener('click', () => {
+      const item = state.detectedMedia.find(m => m.id === state.selectedDetectedId);
+      if (!item) return;
+      const q = item.qualities[state.selectedQualityIdx] || item.qualities[0];
+      closeModal('downloadModal');
+      loadMediaIntoPlayer({ id: item.id, title: item.title, url: q.url, variants: item.qualities });
+      switchView('player');
+    });
+    document.getElementById('btnStartSmartDownload').addEventListener('click', () => {
+      const item = state.detectedMedia.find(m => m.id === state.selectedDetectedId);
+      if (!item) return;
+      const q = item.qualities[state.selectedQualityIdx] || item.qualities[0];
+      const title = document.getElementById('dlModalTitleInput').value.trim() || item.title;
+      closeModal('downloadModal');
+      startRealDownload(item, q, title);
+      switchView('downloads');
+    });
+
+    // Download Manager
+    document.getElementById('dlManagerAddForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const url = document.getElementById('dlManagerUrlInput').value.trim();
+      const title = document.getElementById('dlManagerTitleInput').value.trim();
+      if (!url) return;
+      inspectMediaUrl(url, title || undefined);
+      document.getElementById('dlManagerUrlInput').value = '';
+      document.getElementById('dlManagerTitleInput').value = '';
+    });
+    document.querySelectorAll('[data-dl-filter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.dlFilter = btn.dataset.dlFilter;
+        document.querySelectorAll('[data-dl-filter]').forEach(b => b.classList.toggle('active', b === btn));
+        renderDownloads();
+      });
+    });
+    document.getElementById('btnClearDlHistory').addEventListener('click', () => {
+      state.downloads = state.downloads.filter(d => d.status === 'active' || d.status === 'queued');
+      persistState();
+      updateAllBadges();
+      renderDownloads();
+      showToast('Cleared completed/paused/failed download history.', 'info');
+    });
+
+    // Media Library
+    document.querySelectorAll('[data-lib-cat]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.libCategory = btn.dataset.libCat;
+        document.querySelectorAll('[data-lib-cat]').forEach(b => b.classList.toggle('active', b === btn));
+        renderLibrary();
+      });
+    });
+    document.getElementById('libSearchInput').addEventListener('input', (e) => {
+      state.libSearch = e.target.value;
+      renderLibrary();
+    });
+    document.getElementById('libSortSelect').addEventListener('change', (e) => {
+      state.libSort = e.target.value;
+      renderLibrary();
+    });
+    document.getElementById('libImportFiles').addEventListener('change', (e) => {
+      const files = Array.from(e.target.files || []);
+      files.forEach(file => {
+        const id = uid('local');
+        const objUrl = URL.createObjectURL(file);
+        state.runtimeBlobUrls[id] = objUrl;
+        addLocalFileToLibrary(file, id, objUrl);
+      });
+      if (files.length) showToast('Imported ' + files.length + ' local media file(s).', 'success');
+      e.target.value = '';
+    });
+    document.getElementById('btnScanFolderLibrary').addEventListener('click', scanSelectedFolderForLibrary);
+
+    // Settings
+    document.getElementById('btnSettingsPickFolder').addEventListener('click', pickDownloadFolder);
+    document.getElementById('btnSettingsResetFolder').addEventListener('click', resetDownloadFolder);
+    document.getElementById('btnPickFolderFirstRun').addEventListener('click', pickDownloadFolder);
+    document.getElementById('btnUseDefaultDownloads').addEventListener('click', () => {
+      resetDownloadFolder();
+      closeModal('storageSetupModal');
+    });
+    document.getElementById('btnCloseStorageModal').addEventListener('click', () => closeModal('storageSetupModal'));
+    document.getElementById('btnCloseGenericModal').addEventListener('click', () => closeModal('genericModal'));
+
+    document.getElementById('setDefaultQuality').addEventListener('change', (e) => { state.settings.defaultQuality = e.target.value; persistState(); });
+    document.getElementById('setDefaultFormat').addEventListener('change', (e) => { state.settings.defaultFormat = e.target.value; persistState(); });
+    document.getElementById('setMaxConcurrent').addEventListener('change', (e) => {
+      state.settings.maxConcurrent = Number(e.target.value);
+      persistState();
+      processDownloadQueue();
+    });
+    document.getElementById('setAutoDownload').addEventListener('change', (e) => { state.settings.autoDownload = e.target.checked; persistState(); });
+    document.getElementById('setNotifications').addEventListener('change', async (e) => {
+      state.settings.notifications = e.target.checked;
+      if (e.target.checked && 'Notification' in window && Notification.permission === 'default') {
+        try { await Notification.requestPermission(); } catch (err) {}
+      }
+      persistState();
+    });
+    document.getElementById('setDarkTheme').addEventListener('change', (e) => {
+      state.settings.darkTheme = e.target.checked;
+      persistState();
+      applyTheme();
+    });
+    document.getElementById('setSaveHistory').addEventListener('change', (e) => { state.settings.saveHistory = e.target.checked; persistState(); });
+    document.getElementById('setSecurityWarn').addEventListener('change', (e) => { state.settings.securityWarn = e.target.checked; persistState(); });
+
+    document.getElementById('btnSettingsClearHistory').addEventListener('click', () => {
+      state.history = [];
+      persistState();
+      renderSettings();
+      showToast('Browser history cleared.', 'info');
+    });
+    document.getElementById('btnSettingsClearCache').addEventListener('click', async () => {
+      if ('caches' in window) {
+        try {
+          const keys = await caches.keys();
+          await Promise.all(keys.map(k => caches.delete(k)));
+        } catch (e) {}
+      }
+      state.detectedMedia = [];
+      updateAllBadges();
+      showToast('In-app media cache cleared.', 'success');
+    });
+    document.getElementById('btnSettingsClearAll').addEventListener('click', () => {
+      openGenericModal('Confirm Clear All App Data',
+        '<p style="font-size:13px;color:var(--text-secondary);margin-bottom:14px;">This will erase saved download history, bookmarks, browser history, playback resume positions, and settings.</p>' +
+        '<div style="display:flex;justify-content:flex-end;gap:8px;">' +
+          '<button type="button" class="btn btn-secondary" id="btnCancelResetAll">Cancel</button>' +
+          '<button type="button" class="btn btn-danger" id="btnConfirmResetAll">Yes, Clear Everything</button>' +
+        '</div>'
+      );
+      document.getElementById('btnCancelResetAll').addEventListener('click', () => closeModal('genericModal'));
+      document.getElementById('btnConfirmResetAll').addEventListener('click', () => {
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        state.downloads = [];
+        state.history = [];
+        state.library = [];
+        state.detectedMedia = [];
+        state.playbackPositions = {};
+        state.bookmarks = DEFAULT_BOOKMARKS.slice();
+        state.settings = Object.assign({}, DEFAULT_SETTINGS);
+        persistState();
+        applyTheme();
+        updateAllBadges();
+        renderDashboard();
+        renderSettings();
+        closeModal('genericModal');
+        showToast('All app data reset.', 'success');
+      });
+    });
+
+    document.getElementById('btnTestNativeBridge').addEventListener('click', () => {
+      window.MahaMediaBridge.onNativeMediaDetected({
+        url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',
+        title: 'WebView_Bridge_Test_Clip.mp4',
+        mime: 'video/mp4',
+        resolution: 'Original (720p)'
+      });
+    });
+    document.getElementById('btnCopyBridgeSpec').addEventListener('click', () => {
+      const code = 'class MahaBridge(private val ctx: Context) {\n  @JavascriptInterface fun openUrl(url: String) { /* WebView loadUrl */ }\n  @JavascriptInterface fun startDownload(url: String, title: String, mime: String) { /* Android DownloadManager */ }\n}';
+      copyTextFallback(code);
+      showToast('Kotlin WebView bridge interface copied.', 'success');
+    });
+
+    // Close modals on backdrop click
+    document.querySelectorAll('.modal-backdrop').forEach(bd => {
+      bd.addEventListener('click', (e) => {
+        if (e.target === bd) bd.classList.remove('open');
+      });
+    });
+
+    window.addEventListener('resize', () => {
+      if (state.view === 'dashboard') drawDashboardChart();
+    });
+  }
+
+  /* ======================== INITIALIZATION ======================== */
+  function init() {
+    applyTheme();
+    detectEnvironment();
+    updateFolderLabels();
+    wireAllEvents();
+    initPlayerControls();
+    renderBrowserTabView();
+    updateAllBadges();
+    renderDashboard();
+
+    const bannerEl = document.getElementById('firstRunStorageBanner');
+    if (bannerEl) {
+      bannerEl.style.display = state.settings.storageConfigured ? 'none' : 'flex';
+    }
+    const btnBP = document.getElementById('btnBannerPickFolder');
+    const btnBD = document.getElementById('btnBannerDefaultFolder');
+    if (btnBP) btnBP.addEventListener('click', async () => { await pickDownloadFolder(); if (bannerEl && state.settings.storageConfigured) bannerEl.style.display = 'none'; });
+    if (btnBD) btnBD.addEventListener('click', () => { resetDownloadFolder(); if (bannerEl) bannerEl.style.display = 'none'; });
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
