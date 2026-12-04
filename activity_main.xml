@@ -5,11 +5,72 @@
     android:orientation="vertical"
     android:background="#060B19">
 
-    <WebView
-        android:id="@+id/erpWebView"
+    <LinearLayout
+        android:id="@+id/nativeBrowserBar"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1" />
+        android:layout_height="48dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
+        android:background="#0B132B"
+        android:visibility="gone">
+
+        <Button
+            android:id="@+id/btnNativeBack"
+            android:layout_width="44dp"
+            android:layout_height="36dp"
+            android:text="&lt;"
+            android:textColor="#F1F5F9"
+            android:backgroundTint="#1E293B"
+            android:padding="0dp" />
+
+        <Button
+            android:id="@+id/btnNativeFwd"
+            android:layout_width="44dp"
+            android:layout_height="36dp"
+            android:layout_marginStart="4dp"
+            android:text="&gt;"
+            android:textColor="#F1F5F9"
+            android:backgroundTint="#1E293B"
+            android:padding="0dp" />
+
+        <TextView
+            android:id="@+id/txtNativeUrl"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="8dp"
+            android:singleLine="true"
+            android:ellipsize="end"
+            android:text="In-App Browser"
+            android:textColor="#22D3EE"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/btnNativeScan"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:text="Detect"
+            android:textSize="11sp"
+            android:textColor="#04131C"
+            android:backgroundTint="#22D3EE"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp" />
+
+        <Button
+            android:id="@+id/btnNativeClose"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:layout_marginStart="6dp"
+            android:text="ERP"
+            android:textSize="11sp"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#7C3AED"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp" />
+    </LinearLayout>
 
     <WebView
         android:id="@+id/browserWebView"
@@ -17,4 +78,10 @@
         android:layout_height="0dp"
         android:layout_weight="1"
         android:visibility="gone" />
+
+    <WebView
+        android:id="@+id/erpWebView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
 </LinearLayout>

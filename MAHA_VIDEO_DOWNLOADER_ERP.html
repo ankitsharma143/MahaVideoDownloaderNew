@@ -2061,13 +2061,15 @@ webView.addJavascriptInterface(MahaBridge(this), "MahaAndroidBridge")
     document.getElementById('envBadge').textContent = label;
     document.getElementById('bridgeStatusBadge').textContent = hasNativeBridge ? 'Native Connected' : 'HTML Web Edition';
 
-    const permText = hasFS
-      ? (state.dirHandle ? 'Read/Write Folder Granted (' + state.dirName + ')' : 'File System Access API Supported (Click Select Folder)')
-      : 'Standard Browser Downloads (File System Access API not supported in this browser)';
+    const permText = hasNativeBridge
+      ? 'Android Native Storage Access Framework (SAF) Supported'
+      : (hasFS
+        ? (state.dirHandle ? 'Read/Write Folder Granted (' + state.dirName + ')' : 'File System Access API Supported (Click Select Folder)')
+        : 'Standard Browser Downloads (File System Access API not supported in this browser)');
     document.getElementById('settingsPermStatus').textContent = permText;
     document.getElementById('storageSetupCapabilities').innerHTML =
       '<strong>Detected Runtime:</strong> ' + escapeHtml(label) + '<br>' +
-      '<strong>Folder Picker API:</strong> ' + (hasFS ? 'Available (One-click folder selection supported)' : 'Not available on this browser — will use standard Downloads folder safely.');
+      '<strong>Folder Picker API:</strong> ' + ((hasNativeBridge || hasFS) ? 'Available (One-click folder selection supported)' : 'Not available on this browser — will use standard Downloads folder safely.');
 
     updateStorageQuota();
   }
@@ -2129,6 +2131,13 @@ webView.addJavascriptInterface(MahaBridge(this), "MahaAndroidBridge")
 
   /* ======================== STORAGE PERMISSION SYSTEM ======================== */
   async function pickDownloadFolder() {
+    if (window.MahaAndroidBridge && typeof window.MahaAndroidBridge.pickFolder === 'function') {
+      try {
+        window.MahaAndroidBridge.pickFolder();
+        closeModal('storageSetupModal');
+        return;
+      } catch (e) {}
+    }
     if (typeof window.showDirectoryPicker !== 'function') {
       showToast('This browser uses the default Downloads folder (File System Access API not available).', 'warning');
       state.settings.storageConfigured = true;
@@ -2318,6 +2327,13 @@ webView.addJavascriptInterface(MahaBridge(this), "MahaAndroidBridge")
       if (blockedOverlay) blockedOverlay.style.display = 'none';
       iframe.src = 'about:blank';
       banner.classList.remove('visible');
+    } else if (window.MahaAndroidBridge && typeof window.MahaAndroidBridge.openUrl === 'function') {
+      homeEl.style.display = 'none';
+      if (blockedOverlay) blockedOverlay.style.display = 'none';
+      iframe.style.display = 'none';
+      banner.classList.add('visible');
+      document.getElementById('assistModeChip').textContent = 'Native WebView Active';
+      window.MahaAndroidBridge.openUrl(tab.url);
     } else if (!tab.forceIframe && isKnownBlockedHost(tab.url)) {
       homeEl.style.display = 'none';
       iframe.style.display = 'none';
@@ -2639,6 +2655,41 @@ webView.addJavascriptInterface(MahaBridge(this), "MahaAndroidBridge")
 
   /* Android WebView Native Bridge Listener */
   window.MahaMediaBridge = {
+    onFolderSelected: function (folderName) {
+      state.dirName = folderName || 'Selected Android Folder';
+      state.settings.storageConfigured = true;
+      persistState();
+      updateFolderLabels();
+      detectEnvironment();
+      const bEl = document.getElementById('firstRunStorageBanner');
+      if (bEl) bEl.style.display = 'none';
+      showToast('Download folder set: ' + state.dirName, 'success');
+    },
+    onNativeDownloadUpdate: function (dlId, status, progress, totalBytes, receivedBytes, errorMsg) {
+      const dl = state.downloads.find(d => d.id === dlId);
+      if (!dl) return;
+      dl.status = status || dl.status;
+      if (typeof progress === 'number') dl.progress = progress;
+      if (typeof totalBytes === 'number' && totalBytes > 0) dl.totalBytes = totalBytes;
+      if (typeof receivedBytes === 'number') dl.receivedBytes = receivedBytes;
+      if (errorMsg) dl.error = errorMsg;
+      if (status === 'completed') {
+        const ext = getExtFromUrl(dl.title, dl.mime);
+        const libItem = {
+          id: dl.id, title: dl.title,
+          category: isAudioFormat(ext, dl.mime) ? 'dl-audio' : 'dl-video',
+          format: ext.toUpperCase(), size: dl.totalBytes || dl.receivedBytes || 0,
+          date: Date.now(), sourceUrl: dl.url, thumb: dl.thumb || '', mime: dl.mime
+        };
+        state.library = state.library.filter(m => m.id !== libItem.id);
+        state.library.unshift(libItem);
+      }
+      persistState();
+      updateAllBadges();
+      renderDownloadsIfVisible();
+      if (state.view === 'dashboard') renderDashboard();
+      if (state.view === 'library') renderLibrary();
+    },
     onNativeMediaDetected: function (payload) {
       try {
         const data = typeof payload === 'string' ? JSON.parse(payload) : payload;
@@ -2760,11 +2811,39 @@ webView.addJavascriptInterface(MahaBridge(this), "MahaAndroidBridge")
 
     // Android Native DownloadManager handoff if inside WebView wrapper
     if (window.MahaAndroidBridge && typeof window.MahaAndroidBridge.startDownload === 'function') {
+      const nativeDl = {
+        id: uid('dl'),
+        title: finalTitle,
+        url: targetUrl,
+        format: ext.toUpperCase(),
+        quality: (qualityObj && qualityObj.label) || 'Original Quality',
+        status: 'active',
+        progress: 5,
+        totalBytes: (qualityObj && qualityObj.sizeBytes) || mediaItem.sizeBytes || 0,
+        receivedBytes: 0,
+        speedBps: 0,
+        etaSec: null,
+        date: Date.now(),
+        location: state.dirName || 'Android Downloads',
+        mime: mediaItem.mime || 'video/mp4',
+        thumb: mediaItem.thumb || '',
+        error: ''
+      };
+      state.downloads.unshift(nativeDl);
+      persistState();
+      updateAllBadges();
+      if (state.view === 'downloads') renderDownloads();
+      if (state.view === 'dashboard') renderDashboard();
       try {
-        window.MahaAndroidBridge.startDownload(targetUrl, finalTitle, mediaItem.mime || 'video/mp4');
-        showToast('Handed off to Android Native DownloadManager: ' + finalTitle, 'success');
+        window.MahaAndroidBridge.startDownload(nativeDl.id, targetUrl, finalTitle, mediaItem.mime || 'video/mp4');
         return;
-      } catch (e) {}
+      } catch (e) {
+        nativeDl.status = 'failed';
+        nativeDl.error = e.message || 'Native bridge error';
+        persistState();
+        renderDownloadsIfVisible();
+        return;
+      }
     }
 
     const dl = {
