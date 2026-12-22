@@ -12,6 +12,7 @@ import com.maha.videodownloader.databinding.BottomSheetQualityBinding
 import com.maha.videodownloader.databinding.ItemQualityOptionBinding
 import com.maha.videodownloader.download.DownloadManagerService
 import com.maha.videodownloader.model.VideoFormatOption
+import com.maha.videodownloader.util.PermissionHelper
 
 class QualityPickerBottomSheet(
     private val options: List<VideoFormatOption>
@@ -30,8 +31,12 @@ class QualityPickerBottomSheet(
         binding.tvSheetSubtitle.text = "${options.size} downloadable format(s) ready"
         binding.rvQualities.layoutManager = LinearLayoutManager(requireContext())
         binding.rvQualities.adapter = QualityAdapter(options) { selected ->
+            if (!PermissionHelper.hasLegacyWritePermission(requireContext())) {
+                PermissionHelper.showSettingsDialog(requireContext())
+                return@QualityAdapter
+            }
             DownloadManagerService.startDownload(requireContext(), selected)
-            Toast.makeText(requireContext(), "Download started: ${selected.qualityLabel}", Toast.LENGTH_SHORT).show()
+            Toast.makeText(requireContext(), "Downloading ${selected.qualityLabel}…", Toast.LENGTH_SHORT).show()
             dismiss()
         }
     }

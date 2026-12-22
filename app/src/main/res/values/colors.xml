@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="brand_primary">#5B3DF5</color>
-    <color name="brand_primary_dark">#3F24C9</color>
-    <color name="brand_accent">#00C2A8</color>
-    <color name="surface_bg">#F5F6FA</color>
+    <color name="brand_primary">#4F46E5</color>
+    <color name="brand_primary_dark">#3730A3</color>
+    <color name="brand_accent">#06B6D4</color>
+    <color name="brand_surface">#F4F6FB</color>
     <color name="card_bg">#FFFFFF</color>
-    <color name="text_primary">#161822</color>
-    <color name="text_secondary">#5E6478</color>
-    <color name="danger_red">#E53935</color>
+    <color name="text_primary">#111827</color>
+    <color name="text_secondary">#6B7280</color>
+    <color name="incognito_bg">#1E1B2E</color>
+    <color name="incognito_accent">#A78BFA</color>
+    <color name="danger_red">#DC2626</color>
 </resources>

@@ -42,13 +42,6 @@ import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicLong
 
-/**
- * Full-featured download engine:
- * - Multi-threaded HTTP Range downloader (4 parallel streams) for fast large-file downloads
- * - Pause, Resume, and Cancel per download task
- * - Non-DRM HLS (.m3u8) segment downloader with ordered streaming merge
- * - Saves directly into Gallery (Movies/MahaVideoDownloader) via MediaStore
- */
 class DownloadManagerService : Service() {
 
     companion object {
@@ -65,7 +58,7 @@ class DownloadManagerService : Service() {
         private const val EXTRA_STREAM_TYPE = "extra_stream_type"
         private const val EXTRA_REFERER = "extra_referer"
 
-        private const val CHANNEL_ID = "maha_downloads_v2"
+        private const val CHANNEL_ID = "maha_downloads_v3"
         private const val NOTIF_ID = 5001
         private const val THREAD_COUNT = 4
         private const val MIN_MULTITHREAD_BYTES = 2L * 1024L * 1024L
@@ -179,7 +172,6 @@ class DownloadManagerService : Service() {
                 }
                 updateNotification("Saved: ${task.title}", 100)
             } catch (_: CancellationException) {
-                // Paused or canceled cleanly
             } catch (e: Exception) {
                 DownloadRepository.update(task.id) {
                     it.copy(
@@ -335,7 +327,9 @@ class DownloadManagerService : Service() {
             if (!resp.isSuccessful) throw IllegalStateException("HTTP ${resp.code}")
             resp.body?.string().orEmpty()
         }
-        if (body.contains("METHOD=SAMPLE-AES", true) || (body.contains("KEYFORMAT=", true) && body.contains("urn:uuid:", true))) {
+        if (body.contains("METHOD=SAMPLE-AES", true) ||
+            (body.contains("KEYFORMAT=", true) && body.contains("urn:uuid:", true))
+        ) {
             throw IllegalStateException("DRM-protected streams are not supported")
         }
 

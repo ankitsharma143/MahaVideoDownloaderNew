@@ -39,7 +39,11 @@ class HomeFragment : Fragment() {
         }
 
         binding.btnOpenBrowser.setOnClickListener {
-            (activity as? MainActivity)?.openBrowserTab()
+            (activity as? MainActivity)?.openBrowserTab(privateMode = false)
+        }
+
+        binding.btnOpenPrivateBrowser.setOnClickListener {
+            (activity as? MainActivity)?.openBrowserTab(privateMode = true)
         }
     }
 
@@ -61,7 +65,7 @@ class HomeFragment : Fragment() {
                 binding.progressAnalyze.visibility = View.GONE
                 if (options.isEmpty()) {
                     binding.tvStatus.text =
-                        "No direct non-DRM video found. Try opening this link in the Built-in Browser tab and playing the video."
+                        "No direct non-DRM video found. Try opening this link in the Browser tab and playing the video."
                 } else {
                     binding.tvStatus.text = "Found ${options.size} format(s). Choose quality below."
                     QualityPickerBottomSheet(options).show(parentFragmentManager, "quality_sheet")

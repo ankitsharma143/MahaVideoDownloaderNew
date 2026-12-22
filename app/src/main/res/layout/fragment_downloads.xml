@@ -9,12 +9,12 @@
         android:id="@+id/tvActiveHeader"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:paddingBottom="6dp"
         android:text="Active Downloads"
         android:textColor="@color/brand_primary"
         android:textSize="15sp"
         android:textStyle="bold"
-        android:visibility="gone"
-        android:paddingBottom="6dp" />
+        android:visibility="gone" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvActiveDownloads"
@@ -28,11 +28,11 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
+        android:paddingBottom="8dp"
         android:text="Saved Videos (Movies/MahaVideoDownloader)"
         android:textColor="@color/text_primary"
         android:textSize="15sp"
-        android:textStyle="bold"
-        android:paddingBottom="8dp" />
+        android:textStyle="bold" />
 
     <TextView
         android:id="@+id/tvEmptyDownloads"

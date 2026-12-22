@@ -13,13 +13,6 @@ import java.io.StringReader
 import java.net.URL
 import java.util.concurrent.TimeUnit
 
-/**
- * Smart multi-format media analyzer:
- * 1. Direct video files (.mp4, .webm, .mkv, .mov) with real Content-Length
- * 2. Non-DRM HLS (.m3u8) master playlists -> extracts 180p/360p/480p/720p/1080p variants
- * 3. Non-DRM DASH (.mpd) XML manifests -> extracts direct BaseURL video representations
- * 4. HTML webpage links -> extracts og:video, <video>, <source>, and embedded media URLs
- */
 object MediaAnalyzer {
 
     private const val UA =
@@ -63,7 +56,6 @@ object MediaAnalyzer {
                     finalUrl = resp.request.url.toString()
                 }
             } catch (_: Exception) {
-                // Some servers reject HEAD; fall through to GET/URL check
             }
 
             if (contentType.contains("mpegurl") || finalUrl.contains(".m3u8", true)) {
@@ -73,17 +65,18 @@ object MediaAnalyzer {
                 return@withContext parseDashManifest(finalUrl, referer)
             }
 
+            val cleanUrl = finalUrl.substringBefore("?")
             val isDirectVideo = contentType.startsWith("video/") ||
-                finalUrl.substringBefore("?").endsWith(".mp4", true) ||
-                finalUrl.substringBefore("?").endsWith(".webm", true) ||
-                finalUrl.substringBefore("?").endsWith(".mkv", true) ||
-                finalUrl.substringBefore("?").endsWith(".mov", true)
+                cleanUrl.endsWith(".mp4", true) ||
+                cleanUrl.endsWith(".webm", true) ||
+                cleanUrl.endsWith(".mkv", true) ||
+                cleanUrl.endsWith(".mov", true)
 
             if (isDirectVideo) {
                 val title = guessTitle(finalUrl)
                 val label = when {
-                    contentType.contains("webm") || finalUrl.contains(".webm", true) -> "WebM Video (Direct)"
-                    contentType.contains("matroska") || finalUrl.contains(".mkv", true) -> "MKV Video (Direct)"
+                    contentType.contains("webm") || cleanUrl.endsWith(".webm", true) -> "WebM Video (Direct)"
+                    contentType.contains("matroska") || cleanUrl.endsWith(".mkv", true) -> "MKV Video (Direct)"
                     else -> "MP4 Video (Direct)"
                 }
                 return@withContext listOf(
@@ -99,7 +92,6 @@ object MediaAnalyzer {
                 )
             }
 
-            // If it's an HTML webpage and we haven't recursed yet, extract embedded media URLs
             if (depth == 0 && (contentType.contains("text/html") || contentType.isBlank())) {
                 return@withContext extractFromHtmlPage(finalUrl)
             }
@@ -131,22 +123,22 @@ object MediaAnalyzer {
 
         val candidates = LinkedHashSet<String>()
 
-        // 1. og:video / twitter:player:stream
         val metaRegex = Regex(
-            """<meta[^>]+(?:property|name)=["'](?:og:video(?::url|:secure_url)?|twitter:player:stream)["'][^>]+content=["']([^"']+)["']""",
+            "<meta[^>]+(?:property|name)=[\"'](?:og:video(?::url|:secure_url)?|twitter:player:stream)[\"'][^>]+content=[\"']([^\"']+)[\"']",
             RegexOption.IGNORE_CASE
         )
         metaRegex.findAll(html).forEach { candidates.add(resolveUrl(pageUrl, it.groupValues[1])) }
 
-        // 2. <video src="..."> or <source src="...">
         val tagRegex = Regex(
-            """<(?:video|source)[^>]+src=["']([^"']+)["']""",
+            "<(?:video|source)[^>]+src=[\"']([^\"']+)[\"']",
             RegexOption.IGNORE_CASE
         )
         tagRegex.findAll(html).forEach { candidates.add(resolveUrl(pageUrl, it.groupValues[1])) }
 
-        // 3. Direct .mp4 / .m3u8 / .mpd URLs in page markup
-        val urlRegex = Regex("""https?://[^"'\s<>]+?\.(?:mp4|m3u8|mpd|webm)(?:\?[^"'\s<>]*)?""", RegexOption.IGNORE_CASE)
+        val urlRegex = Regex(
+            "https?://[^\"'\\s<>]+?\\.(?:mp4|m3u8|mpd|webm)(?:\\?[^\"'\\s<>]*)?",
+            RegexOption.IGNORE_CASE
+        )
         urlRegex.findAll(html).take(8).forEach { candidates.add(it.value.replace("\\/", "/")) }
 
         val results = mutableListOf<VideoFormatOption>()
@@ -169,7 +161,6 @@ object MediaAnalyzer {
             val body = resp.body?.string().orEmpty()
             if (body.isBlank()) return emptyList()
 
-            // Skip DRM-encrypted playlists
             if ((body.contains("KEYFORMAT=", true) && body.contains("urn:uuid:", true)) ||
                 body.contains("METHOD=SAMPLE-AES", true)
             ) {
@@ -179,13 +170,16 @@ object MediaAnalyzer {
             val lines = body.lines().map { it.trim() }.filter { it.isNotEmpty() }
             val variants = mutableListOf<VideoFormatOption>()
             val baseTitle = guessTitle(m3u8Url)
+            val resRegex = Regex("RESOLUTION=\\d+x(\\d+)")
+            val bwRegex = Regex("BANDWIDTH=(\\d+)")
+            val heightRegex = Regex("(\\d+)p")
 
             var i = 0
             while (i < lines.size) {
                 val line = lines[i]
                 if (line.startsWith("#EXT-X-STREAM-INF:")) {
-                    val height = Regex("""RESOLUTION=\d+x(\d+)""").find(line)?.groupValues?.getOrNull(1)
-                    val bw = Regex("""BANDWIDTH=(\d+)""").find(line)?.groupValues?.getOrNull(1)?.toLongOrNull()
+                    val height = resRegex.find(line)?.groupValues?.getOrNull(1)
+                    val bw = bwRegex.find(line)?.groupValues?.getOrNull(1)?.toLongOrNull()
                     val next = lines.getOrNull(i + 1)
                     if (next != null && !next.startsWith("#")) {
                         val resolved = resolveUrl(m3u8Url, next)
@@ -213,7 +207,7 @@ object MediaAnalyzer {
 
             if (variants.isNotEmpty()) {
                 return variants.sortedByDescending {
-                    Regex("""(\d+)p""").find(it.qualityLabel)?.groupValues?.getOrNull(1)?.toIntOrNull() ?: 0
+                    heightRegex.find(it.qualityLabel)?.groupValues?.getOrNull(1)?.toIntOrNull() ?: 0
                 }
             }
 
@@ -242,13 +236,14 @@ object MediaAnalyzer {
             if (!resp.isSuccessful) return emptyList()
             val xml = resp.body?.string().orEmpty()
             if (xml.isBlank() || xml.contains("ContentProtection", true)) {
-                return emptyList() // Skip DRM-protected DASH manifests
+                return emptyList()
             }
 
             val options = mutableListOf<VideoFormatOption>()
             val baseTitle = guessTitle(mpdUrl)
             val parser = Xml.newPullParser()
             parser.setInput(StringReader(xml))
+            val heightRegex = Regex("(\\d+)p")
 
             var currentHeight: String? = null
             var currentMime = "video/mp4"
@@ -256,9 +251,7 @@ object MediaAnalyzer {
             while (event != XmlPullParser.END_DOCUMENT) {
                 if (event == XmlPullParser.START_TAG) {
                     when (parser.name) {
-                        "AdaptationSet" -> {
-                            parser.getAttributeValue(null, "mimeType")?.let { currentMime = it }
-                        }
+                        "AdaptationSet" -> parser.getAttributeValue(null, "mimeType")?.let { currentMime = it }
                         "Representation" -> {
                             currentHeight = parser.getAttributeValue(null, "height")
                             parser.getAttributeValue(null, "mimeType")?.let { currentMime = it }
@@ -285,7 +278,7 @@ object MediaAnalyzer {
                 event = parser.next()
             }
             return options.distinctBy { it.url }.sortedByDescending {
-                Regex("""(\d+)p""").find(it.qualityLabel)?.groupValues?.getOrNull(1)?.toIntOrNull() ?: 0
+                heightRegex.find(it.qualityLabel)?.groupValues?.getOrNull(1)?.toIntOrNull() ?: 0
             }
         }
     }

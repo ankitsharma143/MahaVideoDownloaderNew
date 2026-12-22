@@ -13,18 +13,12 @@ object DownloadRepository {
     fun upsert(task: ActiveDownloadTask) {
         _tasks.update { list ->
             val idx = list.indexOfFirst { it.id == task.id }
-            if (idx >= 0) {
-                list.toMutableList().apply { this[idx] = task }
-            } else {
-                listOf(task) + list
-            }
+            if (idx >= 0) list.toMutableList().apply { this[idx] = task } else listOf(task) + list
         }
     }
 
     fun update(id: String, transform: (ActiveDownloadTask) -> ActiveDownloadTask) {
-        _tasks.update { list ->
-            list.map { if (it.id == id) transform(it) else it }
-        }
+        _tasks.update { list -> list.map { if (it.id == id) transform(it) else it } }
     }
 
     fun remove(id: String) {

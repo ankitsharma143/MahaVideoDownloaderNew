@@ -9,6 +9,8 @@ import android.provider.MediaStore
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -102,10 +104,31 @@ class DownloadsFragment : Fragment() {
                             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                         }
                         startActivity(Intent.createChooser(shareIntent, "Share Video"))
-                    }
+                    },
+                    onDelete = { video -> confirmDelete(video) }
                 )
             }
         }
+    }
+
+    private fun confirmDelete(video: DownloadedVideoItem) {
+        AlertDialog.Builder(requireContext())
+            .setTitle("Delete Video?")
+            .setMessage("Delete ${video.name} from device storage?")
+            .setPositiveButton("Delete") { _, _ ->
+                try {
+                    if (video.filePath != null) {
+                        File(video.filePath).delete()
+                    } else {
+                        requireContext().contentResolver.delete(video.uri, null, null)
+                    }
+                    loadSavedVideos()
+                } catch (_: Exception) {
+                    Toast.makeText(requireContext(), "Could not delete file", Toast.LENGTH_SHORT).show()
+                }
+            }
+            .setNegativeButton("Cancel", null)
+            .show()
     }
 
     private fun querySavedVideos(): List<DownloadedVideoItem> {
@@ -156,7 +179,8 @@ class DownloadsFragment : Fragment() {
                             name = file.name,
                             uri = Uri.fromFile(file),
                             sizeBytes = file.length(),
-                            dateAddedSeconds = file.lastModified() / 1000L
+                            dateAddedSeconds = file.lastModified() / 1000L,
+                            filePath = file.absolutePath
                         )
                     )
                 }
@@ -197,7 +221,8 @@ class DownloadsFragment : Fragment() {
     private class SavedVideosAdapter(
         private val items: List<DownloadedVideoItem>,
         private val onPlay: (DownloadedVideoItem) -> Unit,
-        private val onShare: (DownloadedVideoItem) -> Unit
+        private val onShare: (DownloadedVideoItem) -> Unit,
+        private val onDelete: (DownloadedVideoItem) -> Unit
     ) : RecyclerView.Adapter<SavedVideosAdapter.VH>() {
         class VH(val b: ItemDownloadBinding) : RecyclerView.ViewHolder(b.root)
 
@@ -208,8 +233,8 @@ class DownloadsFragment : Fragment() {
             val item = items[position]
             holder.b.tvFileName.text = item.name
             holder.b.tvFileMeta.text = item.formattedSize()
-            holder.b.btnPlay.setOnClickListener { onPlay(item) }
             holder.b.btnShare.setOnClickListener { onShare(item) }
+            holder.b.btnDelete.setOnClickListener { onDelete(item) }
             holder.itemView.setOnClickListener { onPlay(item) }
         }
 

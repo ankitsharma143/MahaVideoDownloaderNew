@@ -5,32 +5,77 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
+    <!-- Private Mode Banner -->
+    <LinearLayout
+        android:id="@+id/privateBanner"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@color/incognito_bg"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="6dp"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Private Browsing Active • No history or cookies saved"
+            android:textColor="@color/incognito_accent"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/btnExitPrivate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="2dp"
+            android:text="EXIT"
+            android:textColor="@android:color/white"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Browser Toolbar -->
     <LinearLayout
         android:id="@+id/browserBar"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:background="@color/card_bg"
+        android:gravity="center_vertical"
         android:orientation="horizontal"
         android:padding="6dp"
-        android:gravity="center_vertical"
-        android:background="@color/card_bg"
-        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
+        app:layout_constraintTop_toBottomOf="@id/privateBanner">
 
         <ImageButton
             android:id="@+id/btnBack"
-            android:layout_width="34dp"
-            android:layout_height="34dp"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Back"
-            android:src="@android:drawable/ic_media_previous" />
+            android:src="@drawable/ic_back" />
+
+        <ImageButton
+            android:id="@+id/btnForward"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Forward"
+            android:src="@drawable/ic_forward" />
 
         <EditText
             android:id="@+id/etAddressBar"
             android:layout_width="0dp"
             android:layout_height="38dp"
-            android:layout_weight="1"
             android:layout_marginHorizontal="4dp"
+            android:layout_weight="1"
             android:background="@android:drawable/editbox_background_normal"
             android:hint="@string/hint_search_url"
             android:imeOptions="actionGo"
@@ -39,23 +84,31 @@
             android:singleLine="true"
             android:textSize="13sp" />
 
+        <ImageButton
+            android:id="@+id/btnPrivateToggle"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Private Mode"
+            android:src="@drawable/ic_incognito" />
+
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnDesktopToggle"
             style="@style/Widget.Material3.Button.TextButton"
             android:layout_width="wrap_content"
-            android:layout_height="36dp"
+            android:layout_height="34dp"
             android:minWidth="0dp"
-            android:paddingHorizontal="8dp"
+            android:paddingHorizontal="6dp"
             android:text="Mob"
-            android:textSize="12sp" />
+            android:textSize="11sp" />
 
         <ImageButton
             android:id="@+id/btnReload"
-            android:layout_width="34dp"
-            android:layout_height="34dp"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Reload"
-            android:src="@android:drawable/ic_popup_sync" />
+            android:src="@drawable/ic_refresh" />
     </LinearLayout>
 
     <ProgressBar
@@ -65,18 +118,18 @@
         android:layout_height="3dp"
         android:max="100"
         android:visibility="gone"
-        app:layout_constraintTop_toBottomOf="@id/browserBar"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintTop_toBottomOf="@id/browserBar" />
 
     <WebView
         android:id="@+id/webView"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        app:layout_constraintTop_toBottomOf="@id/webProgress"
         app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintTop_toBottomOf="@id/webProgress" />
 
     <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
         android:id="@+id/fabDetectedVideos"
@@ -85,10 +138,11 @@
         android:layout_margin="16dp"
         android:text="Download (0)"
         android:textColor="@android:color/white"
+        android:visibility="gone"
         app:backgroundTint="@color/brand_accent"
         app:icon="@drawable/ic_downloads"
         app:iconTint="@android:color/white"
-        android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>

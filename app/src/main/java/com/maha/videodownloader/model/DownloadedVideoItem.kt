@@ -6,7 +6,8 @@ data class DownloadedVideoItem(
     val name: String,
     val uri: Uri,
     val sizeBytes: Long,
-    val dateAddedSeconds: Long
+    val dateAddedSeconds: Long,
+    val filePath: String? = null
 ) {
     fun formattedSize(): String {
         val mb = sizeBytes / (1024.0 * 1024.0)
