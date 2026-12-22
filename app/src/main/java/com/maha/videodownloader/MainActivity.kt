@@ -51,7 +51,7 @@ class MainActivity : AppCompatActivity() {
     private fun handleSharedIntent(intent: Intent?) {
         if (intent?.action == Intent.ACTION_SEND && intent.type == "text/plain") {
             val sharedText = intent.getStringExtra(Intent.EXTRA_TEXT)?.trim().orEmpty()
-            val url = Regex("https?://\S+").find(sharedText)?.value ?: sharedText
+            val url = Regex("""https?://\S+""").find(sharedText)?.value ?: sharedText
             if (url.isNotBlank()) {
                 binding.bottomNav.selectedItemId = R.id.nav_home
                 binding.root.post { homeFragment.prefillAndAnalyze(url) }

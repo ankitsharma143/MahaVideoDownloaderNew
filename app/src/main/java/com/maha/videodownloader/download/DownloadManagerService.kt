@@ -255,7 +255,7 @@ class DownloadManagerService : Service() {
                         RandomAccessFile(tempFile, "rw").use { raf ->
                             raf.seek(rangeStart)
                             val buf = ByteArray(64 * 1024)
-                            var read: Int
+                            var read = 0
                             var lastReport = System.currentTimeMillis()
                             while (isActive && input.read(buf).also { read = it } != -1) {
                                 raf.write(buf, 0, read)
@@ -300,7 +300,7 @@ class DownloadManagerService : Service() {
             val input = resp.body?.byteStream() ?: throw IllegalStateException("Empty body")
             FileOutputStream(tempFile, append).use { out ->
                 val buf = ByteArray(64 * 1024)
-                var read: Int
+                var read = 0
                 var totalRead = if (append) existingLen else 0L
                 val startTime = System.currentTimeMillis()
                 var lastReport = startTime
@@ -335,7 +335,7 @@ class DownloadManagerService : Service() {
             if (!resp.isSuccessful) throw IllegalStateException("HTTP ${resp.code}")
             resp.body?.string().orEmpty()
         }
-        if (body.contains("METHOD=SAMPLE-AES", true) || body.contains("KEYFORMAT="urn:uuid:", true)) {
+        if (body.contains("METHOD=SAMPLE-AES", true) || (body.contains("KEYFORMAT=", true) && body.contains("urn:uuid:", true))) {
             throw IllegalStateException("DRM-protected streams are not supported")
         }
 
@@ -357,7 +357,7 @@ class DownloadManagerService : Service() {
                 }.build()
                 client.newCall(segReq).execute().use { resp ->
                     val input = resp.body?.byteStream() ?: return@use
-                    var read: Int
+                    var read = 0
                     while (isActive && input.read(buf).also { read = it } != -1) {
                         out.write(buf, 0, read)
                         totalBytes += read
@@ -384,7 +384,7 @@ class DownloadManagerService : Service() {
         openGalleryOutputStream(fileName, mimeType).use { out ->
             FileInputStream(source).use { input ->
                 val buf = ByteArray(64 * 1024)
-                var read: Int
+                var read = 0
                 while (input.read(buf).also { read = it } != -1) {
                     out.write(buf, 0, read)
                 }

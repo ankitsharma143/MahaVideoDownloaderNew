@@ -147,7 +147,7 @@ object MediaAnalyzer {
 
         // 3. Direct .mp4 / .m3u8 / .mpd URLs in page markup
         val urlRegex = Regex("""https?://[^"'\s<>]+?\.(?:mp4|m3u8|mpd|webm)(?:\?[^"'\s<>]*)?""", RegexOption.IGNORE_CASE)
-        urlRegex.findAll(html).take(8).forEach { candidates.add(it.value.replace("\/", "/")) }
+        urlRegex.findAll(html).take(8).forEach { candidates.add(it.value.replace("\\/", "/")) }
 
         val results = mutableListOf<VideoFormatOption>()
         for (c in candidates.take(6)) {
@@ -170,7 +170,7 @@ object MediaAnalyzer {
             if (body.isBlank()) return emptyList()
 
             // Skip DRM-encrypted playlists
-            if (body.contains("KEYFORMAT="urn:uuid:", true) ||
+            if ((body.contains("KEYFORMAT=", true) && body.contains("urn:uuid:", true)) ||
                 body.contains("METHOD=SAMPLE-AES", true)
             ) {
                 return emptyList()
@@ -184,8 +184,8 @@ object MediaAnalyzer {
             while (i < lines.size) {
                 val line = lines[i]
                 if (line.startsWith("#EXT-X-STREAM-INF:")) {
-                    val height = Regex("RESOLUTION=\d+x(\d+)").find(line)?.groupValues?.getOrNull(1)
-                    val bw = Regex("BANDWIDTH=(\d+)").find(line)?.groupValues?.getOrNull(1)?.toLongOrNull()
+                    val height = Regex("""RESOLUTION=\d+x(\d+)""").find(line)?.groupValues?.getOrNull(1)
+                    val bw = Regex("""BANDWIDTH=(\d+)""").find(line)?.groupValues?.getOrNull(1)?.toLongOrNull()
                     val next = lines.getOrNull(i + 1)
                     if (next != null && !next.startsWith("#")) {
                         val resolved = resolveUrl(m3u8Url, next)
@@ -213,7 +213,7 @@ object MediaAnalyzer {
 
             if (variants.isNotEmpty()) {
                 return variants.sortedByDescending {
-                    Regex("(\d+)p").find(it.qualityLabel)?.groupValues?.getOrNull(1)?.toIntOrNull() ?: 0
+                    Regex("""(\d+)p""").find(it.qualityLabel)?.groupValues?.getOrNull(1)?.toIntOrNull() ?: 0
                 }
             }
 
@@ -285,7 +285,7 @@ object MediaAnalyzer {
                 event = parser.next()
             }
             return options.distinctBy { it.url }.sortedByDescending {
-                Regex("(\d+)p").find(it.qualityLabel)?.groupValues?.getOrNull(1)?.toIntOrNull() ?: 0
+                Regex("""(\d+)p""").find(it.qualityLabel)?.groupValues?.getOrNull(1)?.toIntOrNull() ?: 0
             }
         }
     }
