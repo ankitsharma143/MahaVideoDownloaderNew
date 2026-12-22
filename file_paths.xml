@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <external-path name="movies" path="Movies/MahaVideoDownloader/" />
+    <external-path name="downloads" path="Download/MahaVideoDownloader/" />
+    <cache-path name="cache" path="." />
+</paths>
