@@ -1,4 +1,4 @@
-name: Build & Release Maha Video Downloader APK
+name: Build & Release Signed Maha Video Downloader APK
 
 on:
   push:
@@ -44,32 +44,68 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Build Debug APK with Auto Version & Repo
+      - name: Decode Release Keystore (if Secrets are set)
+        id: sign
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 --decode > "${{ steps.prep.outputs.project_dir }}/app/maha-release-key.jks"
+            echo "has_release_key=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "KEYSTORE_BASE64 secret not found — falling back to Debug APK"
+            echo "has_release_key=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build Signed APK
         working-directory: ${{ steps.prep.outputs.project_dir }}
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           VER_CODE=$((10 + ${{ github.run_number }}))
           echo "VER_CODE=$VER_CODE" >> "$GITHUB_ENV"
-          gradle assembleDebug \
-            -PversionCode=$VER_CODE \
-            -PgithubRepo=${{ github.repository }} \
-            --stacktrace
+          if [ "${{ steps.sign.outputs.has_release_key }}" = "true" ]; then
+            gradle assembleRelease bundleRelease \
+              -PversionCode=$VER_CODE \
+              -PgithubRepo=${{ github.repository }} \
+              --stacktrace
+          else
+            gradle assembleDebug \
+              -PversionCode=$VER_CODE \
+              -PgithubRepo=${{ github.repository }} \
+              --stacktrace
+          fi
 
-      - name: Copy APK to Workspace
+      - name: Copy APK & AAB to Workspace
         run: |
-          cp "${{ steps.prep.outputs.project_dir }}/app/build/outputs/apk/debug/app-debug.apk" \
-            ./MahaVideoDownloader-v${{ env.VER_CODE }}.apk
+          if [ "${{ steps.sign.outputs.has_release_key }}" = "true" ]; then
+            cp "${{ steps.prep.outputs.project_dir }}/app/build/outputs/apk/release/app-release.apk" \
+              ./MahaVideoDownloader-v${{ env.VER_CODE }}.apk
+            cp "${{ steps.prep.outputs.project_dir }}/app/build/outputs/bundle/release/app-release.aab" \
+              ./MahaVideoDownloader-v${{ env.VER_CODE }}.aab
+          else
+            cp "${{ steps.prep.outputs.project_dir }}/app/build/outputs/apk/debug/app-debug.apk" \
+              ./MahaVideoDownloader-v${{ env.VER_CODE }}.apk
+          fi
 
-      - name: Upload APK Artifact
+      - name: Upload Store Artifacts (APK + AAB)
         uses: actions/upload-artifact@v4
         with:
-          name: MahaVideoDownloader-APK
-          path: MahaVideoDownloader-v${{ env.VER_CODE }}.apk
+          name: MahaVideoDownloader-StoreBuild
+          path: |
+            MahaVideoDownloader-v${{ env.VER_CODE }}.apk
+            MahaVideoDownloader-v${{ env.VER_CODE }}.aab
+          if-no-files-found: ignore
 
-      - name: Publish GitHub Release (for In-App Auto-Update)
+      - name: Publish GitHub Release (APK + AAB)
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v-build-${{ env.VER_CODE }}
           name: Maha Video Downloader (Build ${{ env.VER_CODE }})
-          body: "Automated build #${{ env.VER_CODE }} from GitHub Actions. Open the app to update automatically or download the APK below."
-          files: MahaVideoDownloader-v${{ env.VER_CODE }}.apk
+          body: "Automated signed Store-Ready build #${{ env.VER_CODE }} (APK + AAB for Indus Appstore & Play Store)."
+          files: |
+            MahaVideoDownloader-v${{ env.VER_CODE }}.apk
+            MahaVideoDownloader-v${{ env.VER_CODE }}.aab
           make_latest: true
